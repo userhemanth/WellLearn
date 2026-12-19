@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — WellLearn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffaf5;
+            background-image: radial-gradient(#e8d5d5 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #0e0e0e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            border: 3px solid #0e0e0e;
+            border-radius: 24px;
+            box-shadow: 8px 8px 0 #0e0e0e;
+            padding: 32px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0e0e0e;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .brand span {
+            color: #ff2a85;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #0e0e0e;
+            border-radius: 999px;
+            background: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: #c4f82a;
+            box-shadow: 3px 3px 0 #0e0e0e;
+        }
+
+        label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 12px 0 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #0e0e0e;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 3px 3px 0 #ff2a85;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: 2.5px solid #0e0e0e;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 16px;
+            box-shadow: 4px 4px 0 #0e0e0e;
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #0e0e0e;
+        }
+
+        .btn-primary {
+            background: #ff2a85;
+            color: #fff;
+        }
+
+        .btn-google {
+            background: #fff;
+            color: #0e0e0e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0;
+        }
+
+        .divider {
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #666;
+            margin: 18px 0 6px;
+        }
+
+        .link-row {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .text-btn {
+            background: none;
+            border: none;
+            color: #0e0e0e;
+            text-decoration: underline;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .msg {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            display: none;
+            border: 2px solid #0e0e0e;
+        }
+
+        .msg.error {
+            display: block;
+            background: #ffe0e6;
+        }
+
+        .msg.ok {
+            display: block;
+            background: #e9ffad;
+        }
+
+        .profile {
+            text-align: center;
+            display: none;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid #0e0e0e;
+            margin-bottom: 12px;
+            object-fit: cover;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: #0e0e0e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <a class="brand" href="index.html">welllearn<span>.</span></a>
+
+        <div id="auth-view">
+            <h1>Welcome back.</h1>
+            <p class="sub">Sign in with your Gmail or Email account.</p>
+
+            <button id="google-btn" class="btn btn-google" type="button">
+                <svg width="18" height="18" viewBox="0 0 48 48">
+                    <path fill="#EA4335"
+                        d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z" />
+                    <path fill="#4285F4"
+                        d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.4-4 7.2-10 7.2-17.5z" />
+                    <path fill="#FBBC05"
+                        d="M10.4 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.4 0 20.1 0 24s1 7.6 2.6 10.7l7.8-6z" />
+                    <path fill="#34A853"
+                        d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.8c-2.1 1.4-4.8 2.2-8.4 2.2-6.3 0-11.7-4-13.6-9.8l-7.8 6C6.5 42.6 14.6 48 24 48z" />
+                </svg>
+                Continue with Google
+            </button>
+
+            <div class="divider">— OR USE EMAIL —</div>
+
+            <div class="tabs">
+                <button class="tab active" id="tab-login" type="button">Log In</button>
+                <button class="tab" id="tab-signup" type="button">Sign Up</button>
+            </div>
+
+            <form id="auth-form">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@example.com" required />
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="At least 6 characters" required minlength="6" />
+
+                <div class="link-row" id="forgot-row">
+                    <button id="forgot-btn" class="text-btn" type="button">Forgot password?</button>
+                </div>
+
+                <button id="submit-btn" class="btn btn-primary" type="submit">Log In</button>
+            </form>
+
+            <div id="msg" class="msg"></div>
+            <a class="back-link" href="index.html">← Back to WellLearn</a>
+        </div>
+
+        <div id="profile-view" class="profile">
+            <img id="user-photo" class="avatar" alt="Profile" style="display:none;" />
+            <h1 id="user-name">Logged in!</h1>
+            <p id="user-email" class="sub"></p>
+            <button id="go-home-btn" class="btn btn-primary" type="button">Go to WellLearn</button>
+            <button id="logout-btn" class="btn btn-google" style="margin-top:10px;" type="button">Sign Out</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCUjwUaVn1DP0e75hs5CMMs9iyKzQQXNB0",
+            authDomain: "welllearn.firebaseapp.com",
+            projectId: "welllearn",
+            storageBucket: "welllearn.firebasestorage.app",
+            messagingSenderId: "366521274115",
+            appId: "1:366521274115:web:086c047c93dfefabc22336",
+            measurementId: "G-P7SWH0SW3F"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        let mode = "login";
+        const tabLogin = document.getElementById("tab-login");
+        const tabSignup = document.getElementById("tab-signup");
+        const submitBtn = document.getElementById("submit-btn");
+        const forgotRow = document.getElementById("forgot-row");
+        const msgEl = document.getElementById("msg");
+
+        function showMsg(text, type = "error") {
+            msgEl.textContent = text;
+            msgEl.className = "msg " + type;
+        }
+
+        tabLogin.onclick = () => {
+            mode = "login";
+            tabLogin.classList.add("active");
+            tabSignup.classList.remove("active");
+            submitBtn.textContent = "Log In";
+            forgotRow.style.display = "block";
+            msgEl.className = "msg";
+        };
+
+        tabSignup.onclick = () => {
+            mode = "signup";
+            tabSignup.classList.add("active");
+            tabLogin.classList.remove("active");
+            submitBtn.textContent = "Create Account";
+            forgotRow.style.display = "none";
+            msgEl.className = "msg";
+        };
+
+        document.getElementById("google-btn").onclick = async () => {
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                showMsg(err.message.replace("Firebase: ", ""));
+            }
+        };
+
+        document.getElementById("auth-form").onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            try {
+                if (mode === "login") {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    showMsg("Account created! Logging you in…", "ok");
+                }
+            } catch (err) {
+                showMsg(err.message.replace("Firebase: ", ""));
+            }
+        };
+
+        document.getElementById("forgot-btn").onclick = async () => {
+            const email = document.getElementById("email").value.trim();
+            if (!email) return showMsg("Enter your email above first.");
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showMsg("Password reset email sent! Check your inbox.", "ok");
+            } catch (err) {
+                showMsg(err.message.replace("Firebase: ", ""));
+            }
+        };
+
+        document.getElementById("go-home-btn").onclick = () => (window.location.href = "index.html");
+        document.getElementById("logout-btn").onclick = () => signOut(auth);
+
+        onAuthStateChanged(auth, (user) => {
+            const authView = document.getElementById("auth-view");
+            const profileView = document.getElementById("profile-view");
+            if (user) {
+                authView.style.display = "none";
+                profileView.style.display = "block";
+                document.getElementById("user-name").textContent = user.displayName || "Welcome!";
+                document.getElementById("user-email").textContent = user.email || "";
+                const photo = document.getElementById("user-photo");
+                if (user.photoURL) { photo.src = user.photoURL; photo.style.display = "inline-block"; }
+            } else {
+                authView.style.display = "block";
+                profileView.style.display = "none";
+            }
+        });
+    </script>
+</body>
+
+</html>
