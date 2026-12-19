@@ -672,7 +672,130 @@ HAVING COUNT(*) &gt;= 5;</pre>
             </div>
         </section>
 
-        <!-- 8. Hot-Pink Rounded Footer Container -->
+        <!-- 8. Support WellLearn (UPI QR, Buy Me a Coffee, PayPal) -->
+        <section class="section section-cream" id="support">
+            <div class="wrap">
+                <div class="section-head-split">
+                    <div>
+                        <div class="eyebrow">Support WellLearn</div>
+                        <h2>
+                            Keep WellLearn <span class="sticker sticker-lime">free &amp; open.</span>
+                        </h2>
+                    </div>
+                    <div>
+                        <p class="lead" style="margin-top: 0">
+                            WellLearn is 100% free with zero subscriptions. If it helped you study or prep faster, you can send a one-time tip via
+                            UPI, Buy Me a Coffee, or PayPal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="support-grid">
+                    <!-- UPI QR & Instant Pay -->
+                    <article class="support-card" style="background: var(--pink-soft)">
+                        <div>
+                            <span class="pill pill-dark">UPI · GPay · PhonePe · Paytm</span>
+                            <h3 style="margin-top: 14px">Scan &amp; pay via UPI</h3>
+                            <p style="font-size: 14.5px; color: var(--ink-2); margin: 8px 0 0">
+                                Pick an amount or enter your own in INR — scan the QR code or tap Pay on mobile.
+                            </p>
+
+                            <div class="upi-amounts" role="group" aria-label="Select UPI support amount">
+                                <button type="button" class="upi-amount-btn" data-upi-amount="99">₹99</button>
+                                <button type="button" class="upi-amount-btn active" data-upi-amount="199">₹199</button>
+                                <button type="button" class="upi-amount-btn" data-upi-amount="499">₹499</button>
+                                <label class="upi-custom-wrap" for="upi-custom-amount">
+                                    <span>₹</span>
+                                    <input
+                                        id="upi-custom-amount"
+                                        class="upi-custom-input"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        placeholder="Custom"
+                                        aria-label="Custom UPI amount in INR"
+                                    />
+                                </label>
+                            </div>
+
+                            <div class="upi-qr-row">
+                                <div class="upi-qr-box">
+                                    <img id="upi-qr-img" src="" alt="WellLearn UPI QR Code" />
+                                </div>
+                                <div style="display: grid; gap: 10px; flex: 1; min-width: 180px">
+                                    <div class="mono" style="font-size: 12px; font-weight: 700">UPI ID</div>
+                                    <div class="upi-id-bar">
+                                        <span class="mono" id="upi-id-text" style="font-size: 12.5px; font-weight: 700">hemanth@upi</span>
+                                        <button type="button" class="copy-btn" data-copy="upi-id-text">Copy</button>
+                                    </div>
+                                    <div class="mono" id="upi-qr-note" style="font-size: 11.5px; color: var(--ink-2)">
+                                        Works with Google Pay, PhonePe, Paytm &amp; BHIM
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a id="upi-pay-btn" href="upi://pay" class="btn btn-dark" style="width: 100%">
+                            Pay ₹199 via UPI App <span class="arrow-circle arrow-circle-lime">↗</span>
+                        </a>
+                    </article>
+
+                    <!-- Buy Me a Coffee -->
+                    <article class="support-card" style="background: var(--lime)">
+                        <div>
+                            <span class="pill pill-dark">☕ Quick Tip</span>
+                            <h3 style="margin-top: 14px">Buy Me a Coffee</h3>
+                            <p style="font-size: 14.5px; color: var(--ink-2); margin: 10px 0 0">
+                                Support ongoing Windows &amp; macOS builds, Gemini Live improvements, and new study modes in under 30 seconds.
+                            </p>
+                            <ul class="check-list" style="margin-top: 16px">
+                                <li><span>✓</span><span>No account required to tip</span></li>
+                                <li><span>✓</span><span>Cards, Apple Pay &amp; Google Pay</span></li>
+                                <li><span>✓</span><span>One-time contribution</span></li>
+                            </ul>
+                        </div>
+                        <a
+                            href="https://www.buymeacoffee.com/userhemanth"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-payment-link="buyMeACoffee"
+                            class="btn btn-dark"
+                            style="width: 100%"
+                        >
+                            Buy Me a Coffee <span class="arrow-circle arrow-circle-pink">↗</span>
+                        </a>
+                    </article>
+
+                    <!-- PayPal -->
+                    <article class="support-card" style="background: var(--sky)">
+                        <div>
+                            <span class="pill pill-dark">🌍 International</span>
+                            <h3 style="margin-top: 14px">Support via PayPal</h3>
+                            <p style="font-size: 14.5px; color: var(--ink-2); margin: 10px 0 0">
+                                Outside India or prefer PayPal? Send any one-time amount directly through PayPal.Me.
+                            </p>
+                            <ul class="check-list" style="margin-top: 16px">
+                                <li><span>✓</span><span>Supports USD, EUR, GBP &amp; more</span></li>
+                                <li><span>✓</span><span>Fast hosted PayPal checkout</span></li>
+                                <li><span>✓</span><span>Optional note with your tip</span></li>
+                            </ul>
+                        </div>
+                        <a
+                            href="https://paypal.me/userhemanth"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-payment-link="paypal"
+                            class="btn btn-dark"
+                            style="width: 100%"
+                        >
+                            Pay with PayPal <span class="arrow-circle arrow-circle-lime">↗</span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Hot-Pink Rounded Footer Container -->
         <div class="footer-outer">
             <footer class="footer-box">
                 <div class="footer-cta-head">
@@ -722,6 +845,7 @@ HAVING COUNT(*) &gt;= 5;</pre>
                         <ul>
                             <li><a href="https://github.com/userhemanth/WellLearn" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></li>
                             <li><a href="https://github.com/userhemanth/WellLearn/releases/latest" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
+                            <li><a href="#support">Support WellLearn ♥</a></li>
                         </ul>
                     </div>
                 </div>
