@@ -255,4 +255,39 @@
             }
         })();
     }
+
+    // 8. Direct Release Binary Links (Windows .exe & macOS .dmg)
+    const downloadBtns = document.querySelectorAll('[data-download-os]');
+    if (downloadBtns.length > 0) {
+        (async () => {
+            try {
+                const res = await fetch('https://api.github.com/repos/userhemanth/WellLearn/releases/latest');
+                if (!res.ok) return;
+                const release = await res.json();
+                const assets = Array.isArray(release.assets) ? release.assets : [];
+
+                const winAsset = assets.find(a => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
+                const macAsset = assets.find(a => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.dmg'));
+
+                if (winAsset && winAsset.browser_download_url) {
+                    document.querySelectorAll('[data-download-os="win"]').forEach(btn => {
+                        btn.href = winAsset.browser_download_url;
+                        btn.removeAttribute('target');
+                        btn.removeAttribute('rel');
+                    });
+                }
+
+                if (macAsset && macAsset.browser_download_url) {
+                    document.querySelectorAll('[data-download-os="mac"]').forEach(btn => {
+                        btn.href = macAsset.browser_download_url;
+                        btn.removeAttribute('target');
+                        btn.removeAttribute('rel');
+                        btn.textContent = '↓ macOS Installer (.dmg)';
+                    });
+                }
+            } catch {
+                // Keep static fallback URLs if GitHub API is unreachable
+            }
+        })();
+    }
 })();
