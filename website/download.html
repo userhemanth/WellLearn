@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Download WellLearn — Windows &amp; macOS Installers (v1.1.0)</title>
+        <link rel="icon" type="image/png" href="assets/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <header class="nav" id="site-nav">
+            <div class="wrap">
+                <div class="nav-row">
+                    <a href="index.html" class="nav-brand-pill">
+                        <img src="assets/logo.png" alt="WellLearn Logo" />
+                        <span>welllearn<span class="nav-brand-dot">.</span></span>
+                    </a>
+                    <div class="nav-menu-pill">
+                        <nav class="nav-links" aria-label="Primary navigation">
+                            <a href="features.html">Features</a>
+                            <a href="index.html#work">Demos</a>
+                            <a href="how-to.html">How-to</a>
+                            <a href="shortcuts.html">Shortcuts</a>
+                            <a href="index.html#faq">FAQ</a>
+                        </nav>
+                        <a href="download.html" class="nav-cta-pill">
+                            <span>Download</span>
+                            <span class="arrow-circle" style="width: 26px; height: 26px">↗</span>
+                        </a>
+                        <button class="nav-menu-btn" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+                    </div>
+                </div>
+                <div class="mobile-drawer" id="mobile-drawer">
+                    <a href="index.html">Home</a>
+                    <a href="features.html">Features</a>
+                    <a href="how-to.html">How-to Guide</a>
+                    <a href="shortcuts.html">Keyboard Shortcuts</a>
+                    <a href="download.html">Download</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero">
+            <div class="wrap">
+                <div class="eyebrow">Version 1.1.0 · Windows &amp; macOS</div>
+                <h1>Download WellLearn for <span class="sticker sticker-lime">Win &amp; Mac.</span></h1>
+                <p class="lead">Native Electron desktop application powered by Google Gemini Live. Free and local-first — install in under a minute.</p>
+
+                <div class="hero-ctas" style="margin-top: 24px">
+                    <a href="https://github.com/userhemanth/WellLearn/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                        ↓ Windows Setup (.exe)
+                    </a>
+                    <a href="#mac" class="btn btn-white">macOS Installer (.dmg)</a>
+                    <a href="https://github.com/userhemanth/WellLearn" target="_blank" rel="noopener noreferrer" class="btn btn-pink">
+                        View on GitHub ↗
+                    </a>
+                </div>
+
+                <div class="sha-bar">
+                    <span class="pill pill-dark">SHA-256 (Windows Setup.exe)</span>
+                    <span class="sha-text" id="sha-value">8280FD033500ECDB312AD021ED495C51FEE517C5A015A5F69DB1528D92880CDB</span>
+                    <button class="copy-btn" data-copy="sha-value">Copy Hash</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-cream">
+            <div class="wrap">
+                <div class="eyebrow">Platform availability</div>
+                <h2>Choose your operating system.</h2>
+
+                <div class="card-3col" style="margin-top: 30px">
+                    <article class="os-card" id="windows" style="background: var(--pink-soft)">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                                <h3 style="margin: 0">Windows</h3>
+                                <span class="pill pill-lime">✓ Ready</span>
+                            </div>
+                            <ul class="check-list" style="margin-bottom: 20px">
+                                <li><span>✓</span><span>Windows 10 &amp; 11 (64-bit x64)</span></li>
+                                <li><span>✓</span><span><code>WellLearn-1.1.0 Setup.exe</code> (112.7 MB)</span></li>
+                                <li><span>✓</span><span>Dual-stream speaker loopback + mic</span></li>
+                                <li><span>✓</span><span>Content-protected always-on-top overlay</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://github.com/userhemanth/WellLearn/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width: 100%">
+                            Download Windows ↗
+                        </a>
+                    </article>
+
+                    <article class="os-card" id="mac" style="background: var(--sky)">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                                <h3 style="margin: 0">macOS</h3>
+                                <span class="pill pill-lime">✓ Ready</span>
+                            </div>
+                            <ul class="check-list" style="margin-bottom: 20px">
+                                <li><span>✓</span><span>macOS 13+ (Apple Silicon &amp; Intel)</span></li>
+                                <li><span>✓</span><span>Packaged via <code>maker-dmg</code></span></li>
+                                <li><span>✓</span><span>Core Audio <code>SystemAudioDump</code></span></li>
+                                <li><span>✓</span><span>Hidden from Mission Control + ⌘ keys</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://github.com/userhemanth/WellLearn/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width: 100%">
+                            Get macOS .dmg ↗
+                        </a>
+                    </article>
+
+                    <article class="os-card" id="linux">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                                <h3 style="margin: 0">Linux</h3>
+                                <span class="pill pill-muted">AppImage</span>
+                            </div>
+                            <ul class="check-list" style="margin-bottom: 20px">
+                                <li><span>•</span><span>Configured via <code>maker-appimage</code></span></li>
+                                <li><span>•</span><span>PulseAudio / ALSA loopback + mic</span></li>
+                                <li><span>•</span><span>Build from source with <code>npm run make</code></span></li>
+                            </ul>
+                        </div>
+                        <a href="how-to.html#build-source" class="btn btn-white" style="width: 100%">Build from Source →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section dot-bg">
+            <div class="wrap">
+                <div class="eyebrow">Installation guide</div>
+                <h2>Up and running in <span class="sticker sticker-sky">four steps.</span></h2>
+
+                <div class="ticket-grid" style="margin-top: 28px">
+                    <div class="docs-card">
+                        <h3>On Windows</h3>
+                        <ol style="padding-left: 20px; line-height: 1.7">
+                            <li>Download <code>WellLearn-1.1.0 Setup.exe</code> from GitHub Releases.</li>
+                            <li>If SmartScreen appears on an unsigned build, click <strong>More info → Run anyway</strong>.</li>
+                            <li>WellLearn installs automatically with Desktop &amp; Start Menu shortcuts.</li>
+                            <li>Paste your free Google Gemini API key and click <strong>Start Session</strong>.</li>
+                        </ol>
+                    </div>
+
+                    <div class="docs-card">
+                        <h3>On macOS</h3>
+                        <ol style="padding-left: 20px; line-height: 1.7">
+                            <li>Open the <code>.dmg</code> and drag <strong>WellLearn</strong> into <strong>Applications</strong>.</li>
+                            <li>For unsigned builds: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</li>
+                            <li>Grant <strong>Screen &amp; System Audio Recording</strong> and <strong>Microphone</strong> permissions.</li>
+                            <li>Use <kbd>⌘</kbd>+<kbd>\</kbd> to toggle overlay and <kbd>⌘</kbd>+<kbd>M</kbd> for click-through.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="docs-card" style="margin-top: 24px">
+                    <h3>Verify Installer Checksum</h3>
+                    <p>PowerShell (Windows):</p>
+                    <div class="code-block">Get-FileHash ".\WellLearn-1.1.0 Setup.exe" -Algorithm SHA256</div>
+                    <p style="margin-top: 14px">Terminal (macOS):</p>
+                    <div class="code-block">shasum -a 256 WellLearn-1.1.0.dmg</div>
+                </div>
+
+                <div class="dashed-banner" style="margin-top: 24px">
+                    <div>
+                        <strong>Keyboard Shortcuts Cheat Sheet (PDF)</strong>
+                        <div style="font-size: 14px">Keep all WellLearn hotkeys handy offline.</div>
+                    </div>
+                    <a href="assets/WellLearn-Keyboard-Shortcuts.pdf" target="_blank" class="btn btn-dark">↓ Download Shortcuts PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-cream">
+            <div class="wrap">
+                <div class="eyebrow">Release artifact</div>
+                <h2>Current build details.</h2>
+                <div class="table-wrap" style="margin-top: 22px">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Platform</th>
+                                <th>Artifact</th>
+                                <th>Size</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">v1.1.0</td>
+                                <td>Windows (x64)</td>
+                                <td class="mono">WellLearn-1.1.0 Setup.exe</td>
+                                <td class="mono">112.7 MB</td>
+                                <td>Squirrel installer + <code>.nupkg</code> auto-update package</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">v1.1.0</td>
+                                <td>macOS (Apple Silicon / Intel)</td>
+                                <td class="mono">WellLearn.dmg</td>
+                                <td class="mono">Build on macOS</td>
+                                <td>Built with <code>@electron-forge/maker-dmg</code> + <code>SystemAudioDump</code></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">v1.1.0</td>
+                                <td>Linux</td>
+                                <td class="mono">WellLearn.AppImage</td>
+                                <td class="mono">Build on Linux</td>
+                                <td>Built with <code>@reforged/maker-appimage</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-outer">
+            <footer class="footer-box">
+                <div class="footer-wordmark">welllearn</div>
+                <div class="footer-bottom">
+                    <span>© 2026 WellLearn · Downloads &amp; Checksums</span>
+                    <a href="index.html" style="font-weight: 700; text-decoration: underline">← Back to Home</a>
+                </div>
+            </footer>
+        </div>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>

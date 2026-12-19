@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>How to Use WellLearn — Setup &amp; Developer Build Guide</title>
+        <link rel="icon" type="image/png" href="assets/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <header class="nav" id="site-nav">
+            <div class="wrap">
+                <div class="nav-row">
+                    <a href="index.html" class="nav-brand-pill">
+                        <img src="assets/logo.png" alt="WellLearn Logo" />
+                        <span>welllearn<span class="nav-brand-dot">.</span></span>
+                    </a>
+                    <div class="nav-menu-pill">
+                        <nav class="nav-links" aria-label="Primary navigation">
+                            <a href="features.html">Features</a>
+                            <a href="index.html#work">Demos</a>
+                            <a href="how-to.html" class="active">How-to</a>
+                            <a href="shortcuts.html">Shortcuts</a>
+                            <a href="index.html#faq">FAQ</a>
+                        </nav>
+                        <a href="download.html" class="nav-cta-pill">
+                            <span>Download</span>
+                            <span class="arrow-circle" style="width: 26px; height: 26px">↗</span>
+                        </a>
+                        <button class="nav-menu-btn" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+                    </div>
+                </div>
+                <div class="mobile-drawer" id="mobile-drawer">
+                    <a href="index.html">Home</a>
+                    <a href="features.html">Features</a>
+                    <a href="how-to.html">How-to Guide</a>
+                    <a href="shortcuts.html">Keyboard Shortcuts</a>
+                    <a href="download.html">Download</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero">
+            <div class="wrap">
+                <div class="eyebrow">User &amp; Setup Guide</div>
+                <h1>How to use <span class="sticker sticker-sky">WellLearn.</span></h1>
+                <p class="lead">Step-by-step setup for getting your Gemini API key, configuring audio modes, and running from source on Windows or Mac.</p>
+
+                <div class="hero-ctas" style="margin-top: 22px">
+                    <a href="assets/WellLearn-Keyboard-Shortcuts.pdf" target="_blank" class="btn btn-dark">↓ Keyboard Shortcuts (PDF)</a>
+                    <a href="download.html" class="btn btn-white">Go to Downloads →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-cream">
+            <div class="wrap docs-layout">
+                <aside class="docs-toc">
+                    <div class="eyebrow" style="margin-bottom: 10px">On this page</div>
+                    <a href="#api-key">01. Get your Gemini API key</a>
+                    <a href="#profile">02. Personalize study profile</a>
+                    <a href="#audio-mode">03. Select audio capture mode</a>
+                    <a href="#mac-setup">04. macOS permissions</a>
+                    <a href="#build-source">05. Run &amp; package from source</a>
+                </aside>
+
+                <div>
+                    <article class="docs-card" id="api-key">
+                        <div class="step-num">01 · API KEY SETUP</div>
+                        <h3>Create &amp; add your Google Gemini API key</h3>
+                        <p>
+                            Visit
+                            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="text-decoration: underline">
+                                Google AI Studio
+                            </a>
+                            , generate a free API key, and paste it into WellLearn's main setup screen. Your key is stored locally on your computer.
+                        </p>
+                    </article>
+
+                    <article class="docs-card" id="profile">
+                        <div class="step-num">02 · STUDY PROFILE</div>
+                        <h3>Choose a profile &amp; add coursework context</h3>
+                        <p>
+                            Open <strong>Customize</strong> inside WellLearn, select your mode (Interview, Meeting, Presentation, Exam, etc.), and paste
+                            your syllabus, topic outline, or project summary so responses stay relevant.
+                        </p>
+                    </article>
+
+                    <article class="docs-card" id="audio-mode">
+                        <div class="step-num">03 · AUDIO CAPTURE</div>
+                        <h3>Pick Speaker, Microphone, or Both</h3>
+                        <ul class="check-list">
+                            <li><span>✓</span><span><strong>Speaker Only:</strong> Best for recorded lectures, YouTube courses, or webinars.</span></li>
+                            <li><span>✓</span><span><strong>Microphone Only:</strong> Best for solo speaking drills and oral practice.</span></li>
+                            <li><span>✓</span><span><strong>Both (Speaker &amp; Mic):</strong> Captures two-way conversations cleanly without feedback.</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="docs-card" id="mac-setup">
+                        <div class="step-num">04 · MACOS SETUP</div>
+                        <h3>macOS Permissions &amp; Gatekeeper</h3>
+                        <p>
+                            On first launch on macOS 13+, grant <strong>Screen &amp; System Audio Recording</strong> and <strong>Microphone</strong> access
+                            when prompted, then quit and reopen WellLearn so Core Audio capture (<code>SystemAudioDump</code>) activates.
+                        </p>
+                    </article>
+
+                    <article class="docs-card" id="build-source">
+                        <div class="step-num">05 · DEVELOPER SOURCE BUILD</div>
+                        <h3>Run locally or package installers</h3>
+                        <p>Prerequisites: Node.js v18+ and npm.</p>
+                        <div class="code-block">git clone https://github.com/userhemanth/WellLearn.git
+cd WellLearn/cheating-daddy
+npm install
+npm start</div>
+                        <p style="margin-top: 14px">Build platform installers (Windows <code>.exe</code> on Windows, macOS <code>.dmg</code> on Mac):</p>
+                        <div class="code-block">npm run make</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-outer">
+            <footer class="footer-box">
+                <div class="footer-wordmark">welllearn</div>
+                <div class="footer-bottom">
+                    <span>© 2026 WellLearn · Setup Guide</span>
+                    <a href="shortcuts.html" style="font-weight: 700; text-decoration: underline">Keyboard Shortcuts →</a>
+                </div>
+            </footer>
+        </div>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WellLearn — Smarter Studying &amp; Interview Prep for Windows &amp; Mac</title>
+        <meta
+            name="description"
+            content="WellLearn is a real-time multimodal desktop study and interview companion for Windows and Mac, powered by Google Gemini Live."
+        />
+        <link rel="icon" type="image/png" href="assets/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <!-- Floating Pill Navbar -->
+        <header class="nav" id="site-nav">
+            <div class="wrap">
+                <div class="nav-row">
+                    <a href="index.html" class="nav-brand-pill">
+                        <img src="assets/logo.png" alt="WellLearn Logo" />
+                        <span>welllearn<span class="nav-brand-dot">.</span></span>
+                    </a>
+
+                    <div class="nav-menu-pill">
+                        <nav class="nav-links" aria-label="Primary navigation">
+                            <a href="#features">Features</a>
+                            <a href="#work">Demos</a>
+                            <a href="#setup">Setup</a>
+                            <a href="shortcuts.html">Shortcuts</a>
+                            <a href="#faq">FAQ</a>
+                        </nav>
+
+                        <a href="download.html" class="nav-cta-pill">
+                            <span>Download</span>
+                            <span class="arrow-circle" style="width: 26px; height: 26px">↗</span>
+                        </a>
+
+                        <button class="nav-menu-btn" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+                    </div>
+                </div>
+
+                <div class="mobile-drawer" id="mobile-drawer">
+                    <a href="#features">Features</a>
+                    <a href="#work">Live Demos</a>
+                    <a href="#setup">Setup &amp; Downloads</a>
+                    <a href="shortcuts.html">Keyboard Shortcuts</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="download.html">Download for Windows &amp; Mac</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. Hero Section (Dot-Grid + Massive Display + Arched Mustard Card) -->
+        <section class="hollr-hero dot-bg">
+            <div class="wrap">
+                <div class="hero-headline-stack">
+                    <!-- Decorative Starburst Sticker (Left) -->
+                    <div class="hero-sticker-left" aria-hidden="true">
+                        <svg width="88" height="88" viewBox="0 0 100 100">
+                            <path
+                                d="M50 4 L61 28 L87 18 L75 42 L98 54 L72 64 L82 90 L57 76 L46 98 L37 73 L12 84 L24 58 L2 46 L27 36 L18 12 L43 26 Z"
+                                fill="#c8f33c"
+                                stroke="#14110f"
+                                stroke-width="3.5"
+                            />
+                            <path d="M50 32 L54 46 L68 50 L54 54 L50 68 L46 54 L32 50 L46 46 Z" fill="#14110f" />
+                        </svg>
+                    </div>
+
+                    <!-- Decorative Spark Badge Sticker (Right) -->
+                    <div class="hero-sticker-right" aria-hidden="true">
+                        <div class="sticker sticker-pink" style="padding: 12px 18px; font-family: var(--mono); font-size: 13px; font-weight: 700">
+                            ⚡ GEMINI LIVE
+                        </div>
+                    </div>
+
+                    <div class="hero-mega-top">SMARTER</div>
+
+                    <div class="hero-arch-wrap">
+                        <div class="hero-arch">
+                            <div class="hero-arch-inner">
+                                <img src="assets/logo.png" alt="WellLearn App" class="hero-arch-logo" />
+                                <span class="pill pill-dark">v1.1.0 · Win &amp; Mac</span>
+                                <div style="font-family: var(--display); font-weight: 700; font-size: 18px">Real-time study overlay</div>
+                                <div class="mono" style="font-size: 12px">Speaker + Mic · Screen Reading</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-mega-bottom">STUDYING WINS.</div>
+                </div>
+
+                <div class="hero-bottom-grid">
+                    <div>
+                        <div class="eyebrow">Desktop AI Companion + Live Overlay</div>
+
+                        <div>
+                            <div class="mode-toggle" role="tablist" aria-label="Choose platform">
+                                <button class="mode-btn active" data-platform-tab="win">Windows (x64)</button>
+                                <button class="mode-btn" data-platform-tab="mac">macOS (13+)</button>
+                            </div>
+                        </div>
+
+                        <p class="lead" id="hero-platform-copy" style="margin-top: 0">
+                            Dual-stream Web Audio loopback + microphone capture, always-on-top content protection, and instant Squirrel installer for
+                            Windows 10 &amp; 11.
+                        </p>
+
+                        <div class="hero-cta-row">
+                            <a href="download.html#windows" class="btn btn-dark" id="hero-primary-cta">
+                                Download for Windows
+                                <span class="arrow-circle arrow-circle-lime">↗</span>
+                            </a>
+                            <a href="#work" class="btn btn-white">See live demos</a>
+                        </div>
+
+                        <div class="proof-row">
+                            <div class="avatar-stack" aria-hidden="true">
+                                <span class="avatar-dot" style="background: #c8f33c">IN</span>
+                                <span class="avatar-dot" style="background: #7fd1ff">CS</span>
+                                <span class="avatar-dot" style="background: #ffc2de">SQL</span>
+                                <span class="avatar-dot" style="background: #ffd447">AI</span>
+                            </div>
+                            <span>100% Free &amp; Local-First · Bring your own Google Gemini API key</span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Interactive Live Overlay Card -->
+                    <div class="hero-live-card">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                            <span class="pill pill-lime">● Live Overlay Preview</span>
+                            <span class="mono" style="font-size: 11px; font-weight: 700"><kbd id="hero-mod-key">Ctrl</kbd> <kbd>M</kbd> Click-through</span>
+                        </div>
+                        <div class="hero-live-screen">
+                            <div class="mono" style="font-size: 11px; color: var(--lime); margin-bottom: 6px">
+                                Q: "Time complexity of Two Sum with HashMap?"
+                            </div>
+                            <div>
+                                <strong>Answer:</strong> Single pass gives <strong>O(n) time</strong> and <strong>O(n) space</strong> because map
+                                lookups average O(1) while storing visited values.
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
+                            <span class="sc-tag">6 Profiles</span>
+                            <span class="sc-tag">30 Languages</span>
+                            <span class="sc-tag">16 Hotkeys</span>
+                            <span class="sc-tag">Sub-second</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Clients / Works With Strip -->
+        <section class="clients-strip" aria-label="Works with">
+            <div class="wrap">
+                <div class="mono" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--mute-text)">
+                    WORKS SEAMLESSLY WITH
+                </div>
+                <div class="clients-row">
+                    <span class="client-mark">ZOOM</span>
+                    <span class="client-mark">Google Meet</span>
+                    <span class="client-mark">MS TEAMS</span>
+                    <span class="client-mark">VS CODE</span>
+                    <span class="client-mark">YouTube</span>
+                    <span class="client-mark">LeetCode</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 4-Column Colored Service / Capability Cards -->
+        <section class="section dot-bg" id="features">
+            <div class="wrap">
+                <div class="section-head-split">
+                    <div>
+                        <div class="eyebrow">WellLearn, built for you</div>
+                        <h2>
+                            Everything you need to <span class="sticker sticker-lime">learn faster.</span>
+                        </h2>
+                    </div>
+                    <div>
+                        <p class="lead" style="margin-top: 0">
+                            Listen to live lectures, read diagrams and code on screen, and control a transparent overlay without leaving your IDE.
+                        </p>
+                        <div style="margin-top: 18px">
+                            <a href="features.html" class="btn btn-white">
+                                All features
+                                <span class="arrow-circle arrow-circle-pink">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card sc-pink">
+                        <div>
+                            <div class="sc-top">
+                                <span>01</span>
+                                <span class="sc-badge">Live Audio</span>
+                            </div>
+                            <h3 style="margin-top: 18px">Real-time audio</h3>
+                            <p style="font-size: 14.5px; margin: 10px 0 0">
+                                Captures speaker output, microphone, or both simultaneously via Web Audio loopback (Windows) and Core Audio (Mac).
+                            </p>
+                        </div>
+                        <div class="sc-foot">
+                            <div class="sc-tags">
+                                <span class="sc-tag">Speaker</span>
+                                <span class="sc-tag">Mic</span>
+                                <span class="sc-tag">24 kHz</span>
+                            </div>
+                            <a href="features.html#audio" class="arrow-circle" aria-label="Read about audio">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card sc-lime">
+                        <div>
+                            <div class="sc-top">
+                                <span>02</span>
+                                <span class="sc-badge">Ctrl + Enter</span>
+                            </div>
+                            <h3 style="margin-top: 18px">Screen &amp; code</h3>
+                            <p style="font-size: 14.5px; margin: 10px 0 0">
+                                Reads lecture slides, SQL queries, architecture diagrams, and coding problems right from your screen.
+                            </p>
+                        </div>
+                        <div class="sc-foot">
+                            <div class="sc-tags">
+                                <span class="sc-tag">DSA</span>
+                                <span class="sc-tag">SQL</span>
+                                <span class="sc-tag">Slides</span>
+                            </div>
+                            <a href="features.html#vision" class="arrow-circle" aria-label="Read about screen analysis">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card sc-sky">
+                        <div>
+                            <div class="sc-top">
+                                <span>03</span>
+                                <span class="sc-badge">Ctrl + M</span>
+                            </div>
+                            <h3 style="margin-top: 18px">Discreet overlay</h3>
+                            <p style="font-size: 14.5px; margin: 10px 0 0">
+                                Always-on-top, adjustable opacity, click-through focus, and OS content protection so your workflow never breaks.
+                            </p>
+                        </div>
+                        <div class="sc-foot">
+                            <div class="sc-tags">
+                                <span class="sc-tag">Opacity</span>
+                                <span class="sc-tag">Hotkeys</span>
+                                <span class="sc-tag">Stealth</span>
+                            </div>
+                            <a href="features.html#overlay" class="arrow-circle" aria-label="Read about overlay">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card sc-violet">
+                        <div>
+                            <div class="sc-top">
+                                <span>04</span>
+                                <span class="sc-badge">BYOK Free</span>
+                            </div>
+                            <h3 style="margin-top: 18px">6 modes · 30 langs</h3>
+                            <p style="font-size: 14.5px; margin: 10px 0 0; opacity: 0.92">
+                                Interview, Meeting, Presentation, Negotiation, Sales &amp; Exam — with Google Search grounding and live modifiers.
+                            </p>
+                        </div>
+                        <div class="sc-foot">
+                            <div class="sc-tags">
+                                <span class="sc-tag">Interview</span>
+                                <span class="sc-tag">Exam</span>
+                                <span class="sc-tag">Hindi+</span>
+                            </div>
+                            <a href="features.html#profiles" class="arrow-circle arrow-circle-lime" aria-label="Read about profiles">↗</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px">
+                    <a href="shortcuts.html" style="font-weight: 700; text-decoration: underline; text-underline-offset: 4px">
+                        Not sure which hotkey does what? View the full shortcuts sheet ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Selected Live Demos / Case Studies (Deep Charcoal Band) -->
+        <section class="section dark-band" id="work">
+            <div class="wrap">
+                <div class="eyebrow">Live simulations</div>
+                <h2>Proof, not <span class="sticker sticker-lime">promises.</span></h2>
+
+                <div class="case-stack">
+                    <!-- Case 01: Interactive Coding Interview with Modifiers -->
+                    <article class="case-card case-pink">
+                        <div class="case-visual">
+                            <div style="display: flex; justify-content: space-between; align-items: center">
+                                <span class="pill pill-lime">INTERVIEW</span>
+                                <span class="mono" style="font-size: 11px; opacity: 0.75">Gemini Live</span>
+                            </div>
+                            <pre>function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i &lt; nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+}</pre>
+                        </div>
+
+                        <div>
+                            <div class="case-meta-top">
+                                <span>CODING &amp; DSA MODE</span>
+                                <span class="case-count">Demo 01 / 03</span>
+                            </div>
+                            <h3>From stuck on complexity to crisp, natural explanations.</h3>
+                            <p id="case-mod-output" style="color: var(--ink-2); font-size: 15px; margin: 10px 0 0">
+                                <strong>Default:</strong> Single-pass O(n) runtime with O(1) average hash map lookups and O(n) extra space. Handles
+                                negatives and duplicates cleanly.
+                            </p>
+
+                            <div class="mod-row" aria-label="Try live response modifiers">
+                                <button class="mod-pill active" data-case-mod="DEFAULT">DEFAULT</button>
+                                <button class="mod-pill" data-case-mod="SHORT">SHORT</button>
+                                <button class="mod-pill" data-case-mod="DEEP">DEEP</button>
+                                <button class="mod-pill" data-case-mod="EXPLAIN">EXPLAIN</button>
+                            </div>
+
+                            <div class="metric-row">
+                                <div class="metric-box" style="background: var(--pink-soft)">
+                                    <strong>O(n)</strong>
+                                    <span>Time</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--lime)">
+                                    <strong>O(n)</strong>
+                                    <span>Space</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--sky)">
+                                    <strong>&lt;1s</strong>
+                                    <span>Latency</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 02: System Design Lecture -->
+                    <article class="case-card case-sky">
+                        <div class="case-visual">
+                            <div style="display: flex; justify-content: space-between; align-items: center">
+                                <span class="pill pill-lime">LECTURE</span>
+                                <span class="mono" style="font-size: 11px; opacity: 0.75">Speaker Audio</span>
+                            </div>
+                            <pre>Client -&gt; API Gateway -&gt; Rate Limiter (Redis)
+       -&gt; Message Queue (Kafka)
+       -&gt; Worker Pool -&gt; Read Replicas</pre>
+                        </div>
+
+                        <div>
+                            <div class="case-meta-top">
+                                <span>SYSTEM DESIGN STUDY</span>
+                                <span class="case-count">Demo 02 / 03</span>
+                            </div>
+                            <h3>Turn 90-minute technical lectures into structured notes.</h3>
+                            <p style="color: var(--ink-2); font-size: 15px; margin: 10px 0 0">
+                                Speaker-only mode listens to Zoom, YouTube, or Coursera lectures and surfaces concise takeaways while you follow the
+                                diagram.
+                            </p>
+                            <div class="metric-row">
+                                <div class="metric-box" style="background: var(--sky)">
+                                    <strong>24 kHz</strong>
+                                    <span>PCM Audio</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--lime)">
+                                    <strong>Live</strong>
+                                    <span>WebSocket</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--pink-soft)">
+                                    <strong>Local</strong>
+                                    <span>History</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 03: SQL & Exam Prep -->
+                    <article class="case-card case-lime">
+                        <div class="case-visual">
+                            <div style="display: flex; justify-content: space-between; align-items: center">
+                                <span class="pill pill-lime">EXAM MODE</span>
+                                <span class="mono" style="font-size: 11px; opacity: 0.75">Screen Analysis</span>
+                            </div>
+                            <pre>SELECT department_id, COUNT(*) AS hires
+FROM employees
+WHERE hired_at &gt;= '2026-01-01'
+GROUP BY department_id
+HAVING COUNT(*) &gt;= 5;</pre>
+                        </div>
+
+                        <div>
+                            <div class="case-meta-top">
+                                <span>SQL &amp; EXAM PREP</span>
+                                <span class="case-count">Demo 03 / 03</span>
+                            </div>
+                            <h3>Break down tricky queries, formulas &amp; slides on demand.</h3>
+                            <p style="color: var(--ink-2); font-size: 15px; margin: 10px 0 0">
+                                <code>WHERE</code> filters raw rows before <code>GROUP BY</code>; <code>HAVING</code> filters aggregated groups
+                                afterward — explained clearly in any of 30 languages.
+                            </p>
+                            <div class="metric-row">
+                                <div class="metric-box" style="background: var(--lime)">
+                                    <strong>30</strong>
+                                    <span>Languages</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--pink-soft)">
+                                    <strong>6</strong>
+                                    <span>Profiles</span>
+                                </div>
+                                <div class="metric-box" style="background: var(--sky)">
+                                    <strong>16</strong>
+                                    <span>Hotkeys</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4-Column Colored Stats Bar -->
+                <div class="dark-stats">
+                    <div>
+                        <div class="dstat-val" style="color: var(--lime)">6</div>
+                        <div class="dstat-label">Built-in learning &amp; interview profiles</div>
+                    </div>
+                    <div>
+                        <div class="dstat-val" style="color: var(--pink-soft)">16</div>
+                        <div class="dstat-label">Customizable global keyboard shortcuts</div>
+                    </div>
+                    <div>
+                        <div class="dstat-val" style="color: var(--sky)">30</div>
+                        <div class="dstat-label">Supported languages + Search grounding</div>
+                    </div>
+                    <div>
+                        <div class="dstat-val" style="color: var(--pink)">₹0</div>
+                        <div class="dstat-label">Free &amp; local-first with your Gemini key</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Setup Accordion & Ticket-Stub Download Cards (Warm Cream Band) -->
+        <section class="section section-cream" id="setup">
+            <div class="wrap">
+                <div class="coach-grid">
+                    <div class="sticky-arch">
+                        <img src="assets/logo.png" alt="WellLearn" />
+                        <div class="sticky-badge">v1.1.0 · Ready for Win &amp; Mac</div>
+                        <h3 style="margin-top: 18px; color: #fff">Local-first by design</h3>
+                        <p style="font-size: 14.5px; color: rgba(255, 255, 255, 0.9); margin: 10px 0 0">
+                            No subscriptions, no forced cloud logins. Plug in your free Google AI Studio key and start in under 2 minutes.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="eyebrow">Setup, done in minutes</div>
+                        <h2>
+                            Prefer to start fast? <span class="sticker sticker-sky">Download free.</span>
+                        </h2>
+
+                        <!-- 4-Step Curriculum Accordion -->
+                        <div class="acc-list" data-accordion="setup">
+                            <div class="acc-item open">
+                                <button class="acc-trigger" aria-expanded="true">
+                                    <span>Step 01 — Download for Windows or Mac</span>
+                                    <span class="acc-icon">×</span>
+                                </button>
+                                <div class="acc-panel">
+                                    Run <code>WellLearn-1.1.0 Setup.exe</code> on Windows 10/11 or install the <code>.dmg</code> on macOS 13+.
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <button class="acc-trigger" aria-expanded="false">
+                                    <span>Step 02 — Paste your Gemini API key</span>
+                                    <span class="acc-icon">+</span>
+                                </button>
+                                <div class="acc-panel">
+                                    Grab a free key from Google AI Studio and paste it once in Setup. It stays saved locally on your computer.
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <button class="acc-trigger" aria-expanded="false">
+                                    <span>Step 03 — Pick profile, language &amp; audio mode</span>
+                                    <span class="acc-icon">+</span>
+                                </button>
+                                <div class="acc-panel">
+                                    Select one of 6 profiles, choose from 30 languages, and pick Speaker Only, Mic Only, or Both.
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <button class="acc-trigger" aria-expanded="false">
+                                    <span>Step 04 — Drive everything with global hotkeys</span>
+                                    <span class="acc-icon">+</span>
+                                </button>
+                                <div class="acc-panel">
+                                    Use <kbd>Ctrl</kbd>+<kbd>\</kbd> to toggle visibility, <kbd>Ctrl</kbd>+<kbd>M</kbd> for click-through, and
+                                    <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to advance (<kbd>⌘</kbd> on Mac).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2 Ticket-Stub Download Cards -->
+                        <div class="ticket-grid">
+                            <div class="ticket-card ticket-blush">
+                                <div>
+                                    <span class="pill pill-dark">Windows 10 / 11</span>
+                                    <div class="ticket-price">Free</div>
+                                    <div class="mono" style="font-size: 12px; margin-bottom: 12px">WellLearn-1.1.0 Setup.exe · 112.7 MB</div>
+                                    <ul class="check-list">
+                                        <li><span>✓</span><span>Dual-stream Web Audio loopback + mic</span></li>
+                                        <li><span>✓</span><span>Squirrel installer &amp; auto-update package</span></li>
+                                        <li><span>✓</span><span>Desktop &amp; Start Menu shortcuts</span></li>
+                                        <li><span>✓</span><span>Verified SHA-256 checksum included</span></li>
+                                    </ul>
+                                </div>
+                                <a href="download.html#windows" class="btn btn-dark" style="width: 100%">
+                                    Download Windows <span class="arrow-circle arrow-circle-lime">↗</span>
+                                </a>
+                            </div>
+
+                            <div class="ticket-card ticket-hot">
+                                <span class="pill pill-lime ticket-sticker">APPLE SILICON &amp; INTEL</span>
+                                <div>
+                                    <span class="pill pill-dark">macOS 13+</span>
+                                    <div class="ticket-price">Free</div>
+                                    <div class="mono" style="font-size: 12px; margin-bottom: 12px; opacity: 0.9">WellLearn.app (.dmg)</div>
+                                    <ul class="check-list">
+                                        <li><span>✓</span><span>Native Core Audio SystemAudioDump</span></li>
+                                        <li><span>✓</span><span>Hidden from Mission Control</span></li>
+                                        <li><span>✓</span><span>Native ⌘ Cmd global shortcuts</span></li>
+                                        <li><span>✓</span><span>Electron Forge DMG packaging</span></li>
+                                    </ul>
+                                </div>
+                                <a href="download.html#mac" class="btn btn-lime" style="width: 100%">
+                                    Get macOS .dmg <span class="arrow-circle">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Highlights / Use-Case Carousel (Pastel Pink Band) -->
+        <section class="section blush-band">
+            <div class="wrap">
+                <div class="testi-grid">
+                    <div>
+                        <div class="eyebrow">Built for learners</div>
+                        <h2>
+                            Ways people <span class="sticker sticker-lime">get sharper.</span>
+                        </h2>
+                        <div class="rating-big">v1.1</div>
+                        <div class="mono" style="font-size: 13px; margin-top: 6px; font-weight: 700">
+                            Windows · macOS · Google Gemini Live
+                        </div>
+                    </div>
+
+                    <div class="quote-card">
+                        <span class="pill pill-dark" id="quote-tag">CODING INTERVIEWS</span>
+                        <p class="quote-text" id="quote-text">
+                            "Instead of freezing on Big-O or edge cases during mock interviews, WellLearn breaks down the intuition and talking points
+                            in plain English right beside my editor."
+                        </p>
+                        <div class="quote-footer">
+                            <div>
+                                <strong id="quote-author">Interview Prep Profile</strong>
+                                <div class="mono" style="font-size: 12px" id="quote-meta">SHORT · DEEP · FOLLOW-UP modifiers</div>
+                            </div>
+                            <div class="carousel-btns">
+                                <button class="round-btn" id="quote-prev" aria-label="Previous highlight">←</button>
+                                <button class="round-btn" id="quote-next" aria-label="Next highlight">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ Section (Dot-Grid Band) -->
+        <section class="section dot-bg" id="faq">
+            <div class="wrap">
+                <div class="faq-grid">
+                    <div style="position: sticky; top: 96px">
+                        <div class="eyebrow">FAQ</div>
+                        <h2>
+                            Questions? <span class="sticker sticker-pink">Good.</span>
+                        </h2>
+
+                        <div class="faq-cta-card">
+                            <h3 style="margin-bottom: 8px">Still unsure?</h3>
+                            <p style="font-size: 14.5px; margin: 0 0 16px">
+                                Check the full setup guide or download the printable keyboard shortcuts cheat sheet PDF.
+                            </p>
+                            <a href="how-to.html" class="btn btn-dark" style="min-height: 44px; font-size: 14px">Read setup guide ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="acc-list" style="margin-top: 0" data-accordion="faq">
+                        <div class="acc-item open">
+                            <button class="acc-trigger" aria-expanded="true">
+                                <span>Does WellLearn run in a browser or on desktop?</span>
+                                <span class="acc-icon">×</span>
+                            </button>
+                            <div class="acc-panel">
+                                WellLearn is a native Electron desktop app for Windows and macOS so it can capture system audio, register global
+                                hotkeys, and float as a click-through overlay over any window.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-trigger" aria-expanded="false">
+                                <span>Is WellLearn free to use?</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="acc-panel">
+                                Yes — WellLearn itself is completely free. You bring your own Google Gemini API key (free tier available from Google
+                                AI Studio), and it stays stored locally on your machine.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-trigger" aria-expanded="false">
+                                <span>How do I get the macOS .dmg installer?</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="acc-panel">
+                                Electron Forge's DMG maker runs on macOS. You can run <code>npm run make</code> on a Mac or use a GitHub Actions
+                                <code>macos-latest</code> runner to publish both <code>.exe</code> and <code>.dmg</code> to GitHub Releases.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-trigger" aria-expanded="false">
+                                <span>What audio modes does WellLearn support?</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="acc-panel">
+                                Switch anytime between <strong>Speaker Only</strong> (lectures &amp; videos), <strong>Microphone Only</strong> (solo
+                                speaking practice), or <strong>Both (Speaker &amp; Mic)</strong>.
+                            </div>
+                        </div>
+
+                        <div class="acc-item">
+                            <button class="acc-trigger" aria-expanded="false">
+                                <span>Can I customize hotkeys and prompts?</span>
+                                <span class="acc-icon">+</span>
+                            </button>
+                            <div class="acc-panel">
+                                Yes. Open Customize inside WellLearn to pick from 6 profiles, 30 languages, custom background notes, opacity, and
+                                remap any of the 16 global shortcuts.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Hot-Pink Rounded Footer Container -->
+        <div class="footer-outer">
+            <footer class="footer-box">
+                <div class="footer-cta-head">
+                    <span class="pill pill-dark" style="background: #fff; color: #14110f; transform: rotate(-1.5deg)">
+                        <span class="dot-live"></span> v1.1.0 · Windows &amp; macOS ready
+                    </span>
+                    <div class="footer-cta-title">
+                        Ready to learn <span class="extrude">faster?</span>
+                    </div>
+                    <p style="max-width: 52ch; margin: 0 auto 24px; font-weight: 600; font-size: 16px">
+                        Download WellLearn, drop in your free Gemini API key, and turn lectures, slides, and mock interviews into instant clarity.
+                    </p>
+                    <div class="hero-cta-row" style="justify-content: center">
+                        <a href="download.html#windows" class="btn btn-dark">Download for Windows ↗</a>
+                        <a href="download.html#mac" class="btn btn-white">Download for Mac</a>
+                    </div>
+                </div>
+
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="features.html">Features</a></li>
+                            <li><a href="#work">Live Demos</a></li>
+                            <li><a href="#setup">Setup Guide</a></li>
+                            <li><a href="shortcuts.html">Keyboard Shortcuts</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Downloads</h4>
+                        <ul>
+                            <li><a href="download.html#windows">Windows Setup.exe</a></li>
+                            <li><a href="download.html#mac">macOS .dmg</a></li>
+                            <li><a href="assets/WellLearn-Keyboard-Shortcuts.pdf" target="_blank">Shortcuts PDF ↗</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="how-to.html">How-to Guide</a></li>
+                            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Project</h4>
+                        <ul>
+                            <li><a href="https://github.com/userhemanth/WellLearn" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></li>
+                            <li><a href="https://github.com/userhemanth/WellLearn/releases/latest" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-wordmark">welllearn</div>
+
+                <div class="footer-bottom">
+                    <span>© 2026 WellLearn · Built for study &amp; interview preparation.</span>
+                    <span class="mono">Version 1.1.0 · Electron + Gemini Live</span>
+                </div>
+            </footer>
+        </div>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>
