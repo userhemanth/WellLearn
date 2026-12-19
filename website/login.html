@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login — WellLearn</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
@@ -241,10 +242,10 @@
 
             <form id="auth-form">
                 <label for="email">Email</label>
-                <input id="email" type="email" placeholder="you@example.com" required />
+                <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required />
 
                 <label for="password">Password</label>
-                <input id="password" type="password" placeholder="At least 6 characters" required minlength="6" />
+                <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required minlength="6" />
 
                 <div class="link-row" id="forgot-row">
                     <button id="forgot-btn" class="text-btn" type="button">Forgot password?</button>
@@ -258,7 +259,7 @@
         </div>
 
         <div id="profile-view" class="profile">
-            <img id="user-photo" class="avatar" alt="Profile" style="display:none;" />
+            <img id="user-photo" class="avatar" alt="Profile" referrerpolicy="no-referrer" style="display:none;" />
             <h1 id="user-name">Logged in!</h1>
             <p id="user-email" class="sub"></p>
             <button id="go-home-btn" class="btn btn-primary" type="button">Go to WellLearn</button>
@@ -364,14 +365,32 @@
         onAuthStateChanged(auth, (user) => {
             const authView = document.getElementById("auth-view");
             const profileView = document.getElementById("profile-view");
+            const photo = document.getElementById("user-photo");
             if (user) {
+                try {
+                    localStorage.setItem("welllearn_user", JSON.stringify({
+                        displayName: user.displayName || "",
+                        email: user.email || "",
+                        photoURL: user.photoURL || ""
+                    }));
+                } catch {}
                 authView.style.display = "none";
                 profileView.style.display = "block";
                 document.getElementById("user-name").textContent = user.displayName || "Welcome!";
                 document.getElementById("user-email").textContent = user.email || "";
-                const photo = document.getElementById("user-photo");
-                if (user.photoURL) { photo.src = user.photoURL; photo.style.display = "inline-block"; }
+                if (user.photoURL) {
+                    photo.src = user.photoURL;
+                    photo.style.display = "inline-block";
+                } else {
+                    photo.removeAttribute("src");
+                    photo.style.display = "none";
+                }
             } else {
+                try {
+                    localStorage.removeItem("welllearn_user");
+                } catch {}
+                photo.removeAttribute("src");
+                photo.style.display = "none";
                 authView.style.display = "block";
                 profileView.style.display = "none";
             }

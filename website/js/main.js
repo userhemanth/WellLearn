@@ -147,4 +147,112 @@
             }
         });
     });
+
+    // 7. Firebase Auth Navbar Profile Avatar
+    const authLinks = document.querySelectorAll('.nav-links a[href="login.html"], .mobile-drawer a[href="login.html"]');
+    if (authLinks.length > 0) {
+        const AUTH_STORAGE_KEY = 'welllearn_user';
+
+        const makeInitialBadge = label => {
+            const span = document.createElement('span');
+            span.className = 'nav-auth-initial';
+            span.textContent = (label || 'U').trim().charAt(0).toUpperCase() || 'U';
+            return span;
+        };
+
+        const makeAvatarVisual = (user, label) => {
+            if (user.photoURL) {
+                const img = document.createElement('img');
+                img.className = 'nav-auth-avatar';
+                img.src = user.photoURL;
+                img.alt = label;
+                img.referrerPolicy = 'no-referrer';
+                img.addEventListener('error', () => {
+                    img.replaceWith(makeInitialBadge(label));
+                });
+                return img;
+            }
+            return makeInitialBadge(label);
+        };
+
+        const renderAuthLinks = user => {
+            authLinks.forEach(link => {
+                const inDrawer = Boolean(link.closest('.mobile-drawer'));
+                if (!user) {
+                    link.classList.remove('nav-auth-avatar-link', 'mobile-auth-link');
+                    link.textContent = 'Login';
+                    link.removeAttribute('title');
+                    link.setAttribute('aria-label', 'Login');
+                    return;
+                }
+
+                const label = user.displayName || user.email || 'Account';
+                link.textContent = '';
+                link.title = `Signed in as ${label}`;
+                link.setAttribute('aria-label', `Account (${label})`);
+
+                if (inDrawer) {
+                    link.classList.add('mobile-auth-link');
+                    link.appendChild(makeAvatarVisual(user, label));
+                    const text = document.createElement('span');
+                    text.textContent = label;
+                    link.appendChild(text);
+                } else {
+                    link.classList.add('nav-auth-avatar-link');
+                    link.appendChild(makeAvatarVisual(user, label));
+                }
+            });
+        };
+
+        try {
+            const cached = localStorage.getItem(AUTH_STORAGE_KEY);
+            if (cached) renderAuthLinks(JSON.parse(cached));
+        } catch {
+            // Ignore malformed localStorage cache
+        }
+
+        (async () => {
+            try {
+                const [{ initializeApp, getApps }, { getAuth, onAuthStateChanged }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'),
+                ]);
+                const firebaseConfig = {
+                    apiKey: 'AIzaSyCUjwUaVn1DP0e75hs5CMMs9iyKzQQXNB0',
+                    authDomain: 'welllearn.firebaseapp.com',
+                    projectId: 'welllearn',
+                    storageBucket: 'welllearn.firebasestorage.app',
+                    messagingSenderId: '366521274115',
+                    appId: '1:366521274115:web:086c047c93dfefabc22336',
+                    measurementId: 'G-P7SWH0SW3F',
+                };
+                const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                onAuthStateChanged(auth, user => {
+                    if (user) {
+                        const info = {
+                            displayName: user.displayName || '',
+                            email: user.email || '',
+                            photoURL: user.photoURL || '',
+                        };
+                        try {
+                            localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(info));
+                        } catch {
+                            // Ignore storage quota errors
+                        }
+                        renderAuthLinks(info);
+                    } else {
+                        try {
+                            localStorage.removeItem(AUTH_STORAGE_KEY);
+                        } catch {
+                            // Ignore storage errors
+                        }
+                        renderAuthLinks(null);
+                    }
+                });
+            } catch {
+                // Keep cached state if Firebase SDK cannot load
+            }
+        })();
+    }
 })();

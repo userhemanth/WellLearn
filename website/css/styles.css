@@ -490,6 +490,51 @@ kbd {
     background: var(--pink-soft);
 }
 
+/* Navbar Auth Profile Avatar */
+.nav-links a.nav-auth-avatar-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border-radius: 50%;
+}
+
+.nav-links a.nav-auth-avatar-link:hover {
+    background: var(--pink-soft);
+}
+
+.nav-auth-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+    display: block;
+    background: var(--lime);
+}
+
+.nav-auth-initial {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.mobile-drawer a.mobile-auth-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 /* ==========================================================================
    Hero Section (Dot-Grid + Massive Display + Arched Mustard Portrait Card)
    ========================================================================== */
