@@ -1,0 +1,63 @@
+name: CI & Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/index.js
+          node --check src/storage.js
+          node --check src/audioUtils.js
+          node --check src/utils/window.js
+          node --check src/utils/gemini.js
+          node --check src/utils/prompts.js
+          node --check src/utils/cloud.js
+          node --check website/js/main.js
+          node --check website/js/login.js
+
+      - name: Validate website CSP, links, and JSON configs
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            JSON.parse(fs.readFileSync('website/vercel.json', 'utf8'));
+            const htmlFiles = fs.readdirSync('website').filter(f => f.endsWith('.html'));
+            for (const file of htmlFiles) {
+              const html = fs.readFileSync(path.join('website', file), 'utf8');
+              if (/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
+                throw new Error('Inline <script> not allowed by CSP in website/' + file);
+              }
+              const blankTags = html.match(/<a\b[^>]*target=[\"']_blank[\"'][^>]*>/gi) || [];
+              for (const tag of blankTags) {
+                if (!/rel=[\"'][^\"']*noopener/i.test(tag)) {
+                  throw new Error('Missing rel=noopener on target=_blank in website/' + file + ': ' + tag);
+                }
+              }
+            }
+            console.log('Verified', htmlFiles.length, 'HTML files and vercel.json');
+          "

@@ -59,7 +59,7 @@ Whether attending online lectures, reviewing documentation, solving coding exerc
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/userhemanth/WellLearn.git
-   cd WellLearn/cheating-daddy
+   cd WellLearn
    ```
 
 2. **Install dependencies:**
@@ -92,6 +92,13 @@ Whether attending online lectures, reviewing documentation, solving coding exerc
 
 ---
 
+## 🔒 Security & Privacy
+
+- Please review [SECURITY.md](SECURITY.md) for supported versions and vulnerability reporting instructions.
+- See [website/privacy.html](https://welllearn.vercel.app/privacy.html) and [CONTRIBUTING.md](CONTRIBUTING.md) for data-handling and contribution guidelines.
+
+---
+
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0) — see the [LICENSE](LICENSE) file for details.

@@ -5,6 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login — WellLearn</title>
+    <meta name="description" content="Sign in to your WellLearn account using Google or Email and Password." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://welllearn.vercel.app/login.html" />
     <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -262,140 +265,19 @@
             <img id="user-photo" class="avatar" alt="Profile" referrerpolicy="no-referrer" style="display:none;" />
             <h1 id="user-name">Logged in!</h1>
             <p id="user-email" class="sub"></p>
+            <div id="verify-banner" class="msg ok" style="display:none; margin-bottom: 14px;">
+                Please verify your email via the link sent to your inbox.
+            </div>
             <button id="go-home-btn" class="btn btn-primary" type="button">Go to WellLearn</button>
             <button id="logout-btn" class="btn btn-google" style="margin-top:10px;" type="button">Sign Out</button>
+            <div style="margin-top:14px; font-size:12px; color:#6b5f58;">
+                <a href="privacy.html" style="color:#0e0e0e; font-weight:600;">Privacy Policy</a> ·
+                <a href="terms.html" style="color:#0e0e0e; font-weight:600;">Terms of Use</a>
+            </div>
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import {
-            getAuth,
-            GoogleAuthProvider,
-            signInWithPopup,
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword,
-            sendPasswordResetEmail,
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCUjwUaVn1DP0e75hs5CMMs9iyKzQQXNB0",
-            authDomain: "welllearn.firebaseapp.com",
-            projectId: "welllearn",
-            storageBucket: "welllearn.firebasestorage.app",
-            messagingSenderId: "366521274115",
-            appId: "1:366521274115:web:086c047c93dfefabc22336",
-            measurementId: "G-P7SWH0SW3F"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const googleProvider = new GoogleAuthProvider();
-
-        let mode = "login";
-        const tabLogin = document.getElementById("tab-login");
-        const tabSignup = document.getElementById("tab-signup");
-        const submitBtn = document.getElementById("submit-btn");
-        const forgotRow = document.getElementById("forgot-row");
-        const msgEl = document.getElementById("msg");
-
-        function showMsg(text, type = "error") {
-            msgEl.textContent = text;
-            msgEl.className = "msg " + type;
-        }
-
-        tabLogin.onclick = () => {
-            mode = "login";
-            tabLogin.classList.add("active");
-            tabSignup.classList.remove("active");
-            submitBtn.textContent = "Log In";
-            forgotRow.style.display = "block";
-            msgEl.className = "msg";
-        };
-
-        tabSignup.onclick = () => {
-            mode = "signup";
-            tabSignup.classList.add("active");
-            tabLogin.classList.remove("active");
-            submitBtn.textContent = "Create Account";
-            forgotRow.style.display = "none";
-            msgEl.className = "msg";
-        };
-
-        document.getElementById("google-btn").onclick = async () => {
-            try {
-                await signInWithPopup(auth, googleProvider);
-            } catch (err) {
-                showMsg(err.message.replace("Firebase: ", ""));
-            }
-        };
-
-        document.getElementById("auth-form").onsubmit = async (e) => {
-            e.preventDefault();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-            try {
-                if (mode === "login") {
-                    await signInWithEmailAndPassword(auth, email, password);
-                } else {
-                    await createUserWithEmailAndPassword(auth, email, password);
-                    showMsg("Account created! Logging you in…", "ok");
-                }
-            } catch (err) {
-                showMsg(err.message.replace("Firebase: ", ""));
-            }
-        };
-
-        document.getElementById("forgot-btn").onclick = async () => {
-            const email = document.getElementById("email").value.trim();
-            if (!email) return showMsg("Enter your email above first.");
-            try {
-                await sendPasswordResetEmail(auth, email);
-                showMsg("Password reset email sent! Check your inbox.", "ok");
-            } catch (err) {
-                showMsg(err.message.replace("Firebase: ", ""));
-            }
-        };
-
-        document.getElementById("go-home-btn").onclick = () => (window.location.href = "index.html");
-        document.getElementById("logout-btn").onclick = () => signOut(auth);
-
-        onAuthStateChanged(auth, (user) => {
-            const authView = document.getElementById("auth-view");
-            const profileView = document.getElementById("profile-view");
-            const photo = document.getElementById("user-photo");
-            if (user) {
-                try {
-                    localStorage.setItem("welllearn_user", JSON.stringify({
-                        displayName: user.displayName || "",
-                        email: user.email || "",
-                        photoURL: user.photoURL || ""
-                    }));
-                } catch {}
-                authView.style.display = "none";
-                profileView.style.display = "block";
-                document.getElementById("user-name").textContent = user.displayName || "Welcome!";
-                document.getElementById("user-email").textContent = user.email || "";
-                if (user.photoURL) {
-                    photo.src = user.photoURL;
-                    photo.style.display = "inline-block";
-                } else {
-                    photo.removeAttribute("src");
-                    photo.style.display = "none";
-                }
-            } else {
-                try {
-                    localStorage.removeItem("welllearn_user");
-                } catch {}
-                photo.removeAttribute("src");
-                photo.style.display = "none";
-                authView.style.display = "block";
-                profileView.style.display = "none";
-            }
-        });
-    </script>
+    <script type="module" src="js/login.js"></script>
 </body>
 
 </html>

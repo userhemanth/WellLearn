@@ -257,7 +257,14 @@ function setupGeneralIpcHandlers() {
 
     ipcMain.handle('open-external', async (event, url) => {
         try {
-            await shell.openExternal(url);
+            if (typeof url !== 'string' || !url.trim()) {
+                return { success: false, error: 'Invalid URL' };
+            }
+            const parsed = new URL(url.trim());
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+                return { success: false, error: 'Unsupported URL protocol' };
+            }
+            await shell.openExternal(parsed.toString());
             return { success: true };
         } catch (error) {
             console.error('Error opening external URL:', error);
@@ -266,7 +273,7 @@ function setupGeneralIpcHandlers() {
     });
 
     ipcMain.on('update-keybinds', (event, newKeybinds) => {
-        if (mainWindow) {
+        if (mainWindow && newKeybinds && typeof newKeybinds === 'object' && !Array.isArray(newKeybinds)) {
             // Also save to storage
             storage.setKeybinds(newKeybinds);
             updateGlobalShortcuts(newKeybinds, mainWindow, sendToRenderer, geminiSessionRef);

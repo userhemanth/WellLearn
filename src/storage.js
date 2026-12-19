@@ -3,6 +3,27 @@ const path = require('path');
 const os = require('os');
 
 const CONFIG_VERSION = 1;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const SAFE_SESSION_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+
+function assertSafeKey(key) {
+    if (typeof key !== 'string' || !key || FORBIDDEN_KEYS.has(key)) {
+        throw new Error('Invalid configuration key');
+    }
+}
+
+function pickSafeEntries(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+        throw new Error('Expected plain object');
+    }
+    const clean = {};
+    for (const [k, v] of Object.entries(obj)) {
+        if (!FORBIDDEN_KEYS.has(k)) {
+            clean[k] = v;
+        }
+    }
+    return clean;
+}
 
 // Default values
 const DEFAULT_CONFIG = {
@@ -164,11 +185,12 @@ function getConfig() {
 
 function setConfig(config) {
     const current = getConfig();
-    const updated = { ...current, ...config, configVersion: CONFIG_VERSION };
+    const updated = { ...current, ...pickSafeEntries(config), configVersion: CONFIG_VERSION };
     return writeJsonFile(getConfigPath(), updated);
 }
 
 function updateConfig(key, value) {
+    assertSafeKey(key);
     const config = getConfig();
     config[key] = value;
     return writeJsonFile(getConfigPath(), config);
@@ -182,7 +204,7 @@ function getCredentials() {
 
 function setCredentials(credentials) {
     const current = getCredentials();
-    const updated = { ...current, ...credentials };
+    const updated = { ...current, ...pickSafeEntries(credentials) };
     return writeJsonFile(getCredentialsPath(), updated);
 }
 
@@ -211,11 +233,12 @@ function getPreferences() {
 
 function setPreferences(preferences) {
     const current = getPreferences();
-    const updated = { ...current, ...preferences };
+    const updated = { ...current, ...pickSafeEntries(preferences) };
     return writeJsonFile(getPreferencesPath(), updated);
 }
 
 function updatePreference(key, value) {
+    assertSafeKey(key);
     const preferences = getPreferences();
     preferences[key] = value;
     return writeJsonFile(getPreferencesPath(), preferences);
@@ -343,7 +366,15 @@ function getAvailableModel() {
 // ============ HISTORY ============
 
 function getSessionPath(sessionId) {
-    return path.join(getHistoryDir(), `${sessionId}.json`);
+    if (typeof sessionId !== 'string' || !SAFE_SESSION_ID_RE.test(sessionId)) {
+        throw new Error('Invalid session identifier');
+    }
+    const historyRoot = path.resolve(getHistoryDir());
+    const resolved = path.resolve(historyRoot, `${sessionId}.json`);
+    if (!resolved.startsWith(historyRoot + path.sep)) {
+        throw new Error('Invalid session path');
+    }
+    return resolved;
 }
 
 function saveSession(sessionId, data) {

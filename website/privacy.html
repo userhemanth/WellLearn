@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Privacy Policy — WellLearn</title>
+        <meta
+            name="description"
+            content="Learn how WellLearn handles local-first desktop storage, Google Gemini API keys, website Firebase authentication, and data deletion."
+        />
+        <link rel="canonical" href="https://welllearn.vercel.app/privacy.html" />
+        <meta property="og:title" content="Privacy Policy — WellLearn" />
+        <meta property="og:description" content="Local-first privacy policy for the WellLearn desktop app and website." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://welllearn.vercel.app/privacy.html" />
+        <meta property="og:image" content="https://welllearn.vercel.app/assets/logo.png" />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" type="image/png" href="assets/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <header class="nav" id="site-nav">
+            <div class="wrap">
+                <div class="nav-row">
+                    <a href="index.html" class="nav-brand-pill">
+                        <img src="assets/logo.png" alt="WellLearn Logo" />
+                        <span>welllearn<span class="nav-brand-dot">.</span></span>
+                    </a>
+                    <div class="nav-menu-pill">
+                        <nav class="nav-links" aria-label="Primary navigation">
+                            <a href="index.html">Home</a>
+                            <a href="features.html">Features</a>
+                            <a href="index.html#work">Demos</a>
+                            <a href="how-to.html">How-to</a>
+                            <a href="shortcuts.html">Shortcuts</a>
+                            <a href="index.html#faq">FAQ</a>
+                            <a href="index.html#support" class="nav-coffee-link"><span aria-hidden="true">☕</span> Buy Me a Coffee</a>
+                            <a href="login.html">Login</a>
+                        </nav>
+                        <a href="download.html" class="nav-cta-pill">
+                            <span>Download</span>
+                            <span class="arrow-circle" style="width: 26px; height: 26px">↗</span>
+                        </a>
+                        <button class="nav-menu-btn" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+                    </div>
+                </div>
+                <div class="mobile-drawer" id="mobile-drawer">
+                    <a href="index.html">Home</a>
+                    <a href="features.html">Features</a>
+                    <a href="how-to.html">How-to Guide</a>
+                    <a href="shortcuts.html">Keyboard Shortcuts</a>
+                    <a href="index.html#support">☕ Buy Me a Coffee</a>
+                    <a href="login.html">Login</a>
+                    <a href="download.html">Download</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-hero">
+            <div class="wrap">
+                <div class="eyebrow">Privacy &amp; Compliance</div>
+                <h1>Privacy <span class="sticker sticker-lime">Policy.</span></h1>
+                <p class="lead">Effective December 19, 2026 · WellLearn is designed around local-first processing and data minimization.</p>
+            </div>
+        </section>
+
+        <section class="section section-cream">
+            <div class="wrap" style="display: grid; gap: 20px">
+                <article class="docs-card">
+                    <div class="step-num">01 · DESKTOP APPLICATION (LOCAL-FIRST)</div>
+                    <h3>Your API keys, preferences, and study history stay on your device</h3>
+                    <p>
+                        WellLearn does not run a central backend database for your desktop sessions. Your Google Gemini API key, custom prompts,
+                        keybinds, and session history are saved locally in your OS user configuration folder. Audio and screenshots captured during an
+                        active session are sent directly from your device to Google's Gemini API using your own key.
+                    </p>
+                </article>
+
+                <article class="docs-card">
+                    <div class="step-num">02 · WEBSITE AUTHENTICATION</div>
+                    <h3>Optional sign-in via Firebase Authentication</h3>
+                    <p>
+                        If you choose to sign in on <a href="login.html" style="text-decoration: underline">login.html</a> using Email/Password or
+                        Google Sign-In, authentication is processed by Google Firebase Authentication. Only basic account metadata (display name,
+                        email address, and profile avatar URL) is cached in browser <code>localStorage</code> (<code>welllearn_user</code>) so the
+                        navbar reflects your signed-in avatar. Signing out clears this cache immediately.
+                    </p>
+                </article>
+
+                <article class="docs-card">
+                    <div class="step-num">03 · VOLUNTARY UPI SUPPORT</div>
+                    <h3>No payment card or banking data stored</h3>
+                    <p>
+                        The optional support section displays a static UPI QR code and UPI ID. WellLearn does not collect, process, or store credit
+                        cards, bank credentials, or transaction records on this website.
+                    </p>
+                </article>
+
+                <article class="docs-card">
+                    <div class="step-num">04 · DATA RETENTION, DELETION &amp; YOUR RIGHTS (GDPR / INDIA DPDP ACT)</div>
+                    <h3>How to delete or export your data</h3>
+                    <ul class="check-list">
+                        <li><span>✓</span><span><strong>Desktop data:</strong> Use "Clear all data" inside the app or delete your local config folder.</span></li>
+                        <li><span>✓</span><span><strong>Website cache:</strong> Click <strong>Sign Out</strong> on the login page to clear browser storage.</span></li>
+                        <li><span>✓</span><span><strong>Account requests:</strong> Open an issue on <a href="https://github.com/userhemanth/WellLearn/issues" target="_blank" rel="noopener noreferrer" style="text-decoration: underline">GitHub</a> for support or deletion assistance.</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <div class="footer-outer">
+            <footer class="footer-box">
+                <div class="footer-wordmark">welllearn</div>
+                <div class="footer-bottom">
+                    <span>© 2026 WellLearn · Privacy Policy</span>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap">
+                        <a href="terms.html" style="font-weight: 700; text-decoration: underline">Terms of Use</a>
+                        <a href="index.html" style="font-weight: 700; text-decoration: underline">← Back to Home</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>

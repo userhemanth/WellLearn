@@ -160,8 +160,17 @@
             return span;
         };
 
+        const isSafeHttpsUrl = value => {
+            if (typeof value !== 'string' || !value) return false;
+            try {
+                return new URL(value).protocol === 'https:';
+            } catch {
+                return false;
+            }
+        };
+
         const makeAvatarVisual = (user, label) => {
-            if (user.photoURL) {
+            if (isSafeHttpsUrl(user.photoURL)) {
                 const img = document.createElement('img');
                 img.className = 'nav-auth-avatar';
                 img.src = user.photoURL;
