@@ -427,6 +427,10 @@ kbd {
     background: var(--pink-soft);
 }
 
+.nav-links:has(a:hover) a.active:not(:hover) {
+    background: transparent;
+}
+
 .nav-cta-pill {
     display: inline-flex;
     align-items: center;

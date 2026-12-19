@@ -290,4 +290,79 @@
             }
         })();
     }
+
+    // 9. Active Navbar Pill Tracking (Home & In-Page Sections)
+    const homeNavLink = document.querySelector('.nav-links a[href="index.html"]');
+    const sectionNavLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    if (homeNavLink && sectionNavLinks.length > 0) {
+        const sectionTargets = sectionNavLinks
+            .map(link => {
+                const id = link.getAttribute('href').slice(1);
+                const el = document.getElementById(id);
+                return el ? { link, el } : null;
+            })
+            .filter(Boolean);
+
+        const setActiveNav = activeLink => {
+            homeNavLink.classList.remove('active');
+            sectionNavLinks.forEach(l => l.classList.remove('active'));
+            if (activeLink) activeLink.classList.add('active');
+        };
+
+        let manualLockUntil = 0;
+        let rafPending = false;
+
+        const syncActiveFromScroll = () => {
+            rafPending = false;
+            if (Date.now() < manualLockUntil) return;
+
+            if (window.scrollY < 220) {
+                setActiveNav(homeNavLink);
+                return;
+            }
+
+            let current = homeNavLink;
+            for (const item of sectionTargets) {
+                if (item.el.getBoundingClientRect().top <= 160) {
+                    current = item.link;
+                }
+            }
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && sectionTargets.length > 0) {
+                current = sectionTargets[sectionTargets.length - 1].link;
+            }
+
+            setActiveNav(current);
+        };
+
+        homeNavLink.addEventListener('click', () => {
+            manualLockUntil = Date.now() + 700;
+            setActiveNav(homeNavLink);
+        });
+
+        sectionNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                manualLockUntil = Date.now() + 700;
+                setActiveNav(link);
+            });
+        });
+
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (!rafPending) {
+                    rafPending = true;
+                    requestAnimationFrame(syncActiveFromScroll);
+                }
+            },
+            { passive: true },
+        );
+
+        if (window.location.hash) {
+            const matched = sectionNavLinks.find(l => l.getAttribute('href') === window.location.hash);
+            if (matched) setActiveNav(matched);
+        } else {
+            syncActiveFromScroll();
+        }
+    }
 })();
