@@ -1654,101 +1654,54 @@ footer.footer {
     color: var(--ink);
 }
 
+/* Navbar Buy Me a Coffee Link */
+.nav-links a.nav-coffee-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
 /* ==========================================================================
-   Support / Donation Section (UPI QR, Buy Me a Coffee, PayPal)
+   Support Section (UPI QR & UPI ID Only)
    ========================================================================== */
-.support-grid {
-    display: grid;
-    gap: 20px;
-    margin-top: 30px;
-    align-items: stretch;
-}
-
-@media (min-width: 900px) {
-    .support-grid {
-        grid-template-columns: 1.25fr 1fr 1fr;
-    }
-}
-
-.support-card {
-    background: var(--white);
+.support-upi-card {
+    margin-top: 28px;
+    background: var(--pink-soft);
     border: var(--stroke);
     border-radius: var(--r-card);
     box-shadow: var(--shadow-md);
-    padding: 26px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-}
-
-.upi-amounts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.upi-amount-btn {
-    padding: 7px 14px;
-    border-radius: var(--r-pill);
-    border: 1.5px solid var(--ink);
-    background: var(--white);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 2px 2px 0 var(--ink);
-    transition: transform 0.12s ease, background-color 0.12s ease;
-}
-
-.upi-amount-btn:hover {
-    transform: translate(-1px, -1px);
-}
-
-.upi-amount-btn.active {
-    background: var(--ink);
-    color: #fff;
-}
-
-.upi-custom-wrap {
-    display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 0 10px;
-    border-radius: var(--r-pill);
-    border: 1.5px solid var(--ink);
-    background: var(--white);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
+    gap: 24px;
+    max-width: 720px;
 }
 
-.upi-custom-input {
-    width: 68px;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    padding: 6px 2px;
+@media (min-width: 700px) {
+    .support-upi-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
+        padding: 32px;
+    }
 }
 
-.upi-qr-row {
+.support-upi-details {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin-top: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
 }
 
 .upi-qr-box {
-    width: 142px;
-    height: 142px;
-    padding: 8px;
-    border-radius: 16px;
+    width: 210px;
+    height: 210px;
+    padding: 10px;
+    border-radius: 18px;
     border: var(--stroke);
     background: var(--white);
     box-shadow: var(--shadow-sm);
@@ -1769,10 +1722,11 @@ footer.footer {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    border: 1.5px solid var(--ink);
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: var(--stroke);
     background: var(--white);
+    box-shadow: 3px 3px 0 var(--ink);
     max-width: 100%;
 }
