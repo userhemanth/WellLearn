@@ -321,7 +321,39 @@ function setupWindowIpcHandlers(mainWindow, sendToRenderer, geminiSessionRef) {
         if (!mainWindow || mainWindow.isDestroyed()) return { success: false };
 
         if (isCompact) {
-            // Restore back to normal size
+            mainWindow.minimize();
+            return { success: true, isCompact: true, minimized: true };
+        }
+
+        if (mainWindow.isMaximized()) {
+            mainWindow.unmaximize();
+        }
+        preCompactBounds = mainWindow.getBounds();
+        const currentDisplay = screen.getDisplayMatching(preCompactBounds);
+        const workArea = currentDisplay.workArea;
+
+        const compactWidth = 520;
+        const compactHeight = 280;
+
+        const newX = Math.min(preCompactBounds.x, workArea.x + workArea.width - compactWidth);
+        const newY = Math.min(preCompactBounds.y, workArea.y + workArea.height - compactHeight);
+
+        isCompact = true;
+        mainWindow.setMinimumSize(320, 160);
+        mainWindow.setBounds({
+            x: Math.max(workArea.x, newX),
+            y: Math.max(workArea.y, newY),
+            width: compactWidth,
+            height: compactHeight,
+        });
+        sendToRenderer('compact-mode-changed', true);
+        return { success: true, isCompact: true };
+    });
+
+    ipcMain.handle('window-maximize', () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return { success: false };
+
+        if (isCompact) {
             isCompact = false;
             mainWindow.setMinimumSize(MIN_WINDOW_SIZE.width, MIN_WINDOW_SIZE.height);
             if (preCompactBounds) {
@@ -330,29 +362,15 @@ function setupWindowIpcHandlers(mainWindow, sendToRenderer, geminiSessionRef) {
                 mainWindow.setSize(DEFAULT_MAIN_WINDOW_SIZE.width, DEFAULT_MAIN_WINDOW_SIZE.height);
             }
             sendToRenderer('compact-mode-changed', false);
-            return { success: true, isCompact: false };
+            return { success: true, isCompact: false, isMaximized: mainWindow.isMaximized() };
+        }
+
+        if (mainWindow.isMaximized()) {
+            mainWindow.unmaximize();
+            return { success: true, isCompact: false, isMaximized: false };
         } else {
-            // Minimize a bit to compact mini overlay
-            preCompactBounds = mainWindow.getBounds();
-            const currentDisplay = screen.getDisplayMatching(preCompactBounds);
-            const workArea = currentDisplay.workArea;
-
-            const compactWidth = 520;
-            const compactHeight = 280;
-
-            const newX = Math.min(preCompactBounds.x, workArea.x + workArea.width - compactWidth);
-            const newY = Math.min(preCompactBounds.y, workArea.y + workArea.height - compactHeight);
-
-            isCompact = true;
-            mainWindow.setMinimumSize(320, 160);
-            mainWindow.setBounds({
-                x: Math.max(workArea.x, newX),
-                y: Math.max(workArea.y, newY),
-                width: compactWidth,
-                height: compactHeight,
-            });
-            sendToRenderer('compact-mode-changed', true);
-            return { success: true, isCompact: true };
+            mainWindow.maximize();
+            return { success: true, isCompact: false, isMaximized: true };
         }
     });
 

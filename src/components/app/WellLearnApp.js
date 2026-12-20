@@ -69,6 +69,7 @@ export class WellLearnApp extends LitElement {
             gap: 6px;
             padding: 0 12px;
             height: 100%;
+            flex-shrink: 0;
             -webkit-app-region: no-drag;
             pointer-events: auto;
         }
@@ -127,6 +128,20 @@ export class WellLearnApp extends LitElement {
             border-color: #fbbf24;
             color: #fde68a;
             box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .win-btn.maximize {
+            color: #4ade80;
+            border-color: rgba(74, 222, 128, 0.25);
+            background: rgba(74, 222, 128, 0.08);
+        }
+
+        .win-btn.maximize:hover {
+            background: rgba(74, 222, 128, 0.25);
+            border-color: #4ade80;
+            color: #bbf7d0;
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.3);
             transform: translateY(-1px);
         }
 
@@ -303,16 +318,19 @@ export class WellLearnApp extends LitElement {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 var(--space-md);
+            gap: 6px;
+            padding: 0 10px;
             background: var(--bg-surface);
             border-bottom: 1px solid var(--border);
             height: 36px;
+            overflow: hidden;
             -webkit-app-region: drag;
         }
 
         .live-bar-left {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             -webkit-app-region: no-drag;
             z-index: 1;
         }
@@ -353,9 +371,32 @@ export class WellLearnApp extends LitElement {
         .live-bar-right {
             display: flex;
             align-items: center;
-            gap: var(--space-md);
+            gap: 8px;
+            min-width: 0;
+            flex-shrink: 0;
             -webkit-app-region: no-drag;
             z-index: 1;
+        }
+
+        .app-shell.compact .live-bar {
+            padding: 0 6px;
+            gap: 4px;
+        }
+
+        .app-shell.compact .live-bar-center,
+        .app-shell.compact .live-bar-status {
+            display: none;
+        }
+
+        @media (max-width: 720px) {
+            .live-bar {
+                padding: 0 6px;
+                gap: 4px;
+            }
+            .live-bar-center,
+            .live-bar-status {
+                display: none;
+            }
         }
 
         .live-bar-text {
@@ -631,6 +672,17 @@ export class WellLearnApp extends LitElement {
         if (window.require) {
             const { ipcRenderer } = window.require('electron');
             const res = await ipcRenderer.invoke('window-minimize');
+            if (res && typeof res.isCompact === 'boolean') {
+                this._isCompact = res.isCompact;
+                this.requestUpdate();
+            }
+        }
+    }
+
+    async _handleMaximize() {
+        if (window.require) {
+            const { ipcRenderer } = window.require('electron');
+            const res = await ipcRenderer.invoke('window-maximize');
             if (res && typeof res.isCompact === 'boolean') {
                 this._isCompact = res.isCompact;
                 this.requestUpdate();
@@ -961,23 +1013,19 @@ export class WellLearnApp extends LitElement {
                         </svg>
                     </button>
                 </div>
-                <div class="live-bar-center">${profileLabels[this.selectedProfile] || 'Session'}</div>
+                ${this.selectedProfile !== 'interview'
+                    ? html`<div class="live-bar-center">${profileLabels[this.selectedProfile] || 'Session'}</div>`
+                    : ''}
                 <div class="live-bar-right">
-                    ${this.statusText ? html`<span class="live-bar-text">${this.statusText}</span>` : ''}
+                    ${this.statusText ? html`<span class="live-bar-text live-bar-status">${this.statusText}</span>` : ''}
                     <span class="live-bar-text">${this.getElapsedTime()}</span>
-                    ${this._isClickThrough ? html`<span class="live-bar-text">[click through]</span>` : ''}
+                    ${this._isClickThrough ? html`<span class="live-bar-text live-bar-status">[click through]</span>` : ''}
                     <div class="window-controls live-controls">
-                        <button class="win-btn hide" @click=${() => this.handleHideToggle()} title="Hide (Ctrl+\)">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                                <line x1="1" y1="1" x2="23" y2="23"></line>
-                            </svg>
+                        <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Minimize to taskbar' : 'Minimize'}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
-                        <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Expand window' : 'Minimize a bit'}">
-                            ${this._isCompact
-                                ? html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>`
-                                : html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
-                            }
+                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore window' : 'Maximize'}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
                         </button>
                         <button class="win-btn close" @click=${() => this.handleClose()} title="End session">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -1004,17 +1052,11 @@ export class WellLearnApp extends LitElement {
                 <div class="top-drag-bar ${isLive ? 'hidden' : ''}">
                     <div class="drag-region"></div>
                     <div class="window-controls">
-                        <button class="win-btn hide" @click=${() => this.handleHideToggle()} title="Hide (Ctrl+\)">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                                <line x1="1" y1="1" x2="23" y2="23"></line>
-                            </svg>
+                        <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Minimize to taskbar' : 'Minimize'}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
-                        <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Expand window' : 'Minimize a bit'}">
-                            ${this._isCompact
-                                ? html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>`
-                                : html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
-                            }
+                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore window' : 'Maximize'}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
                         </button>
                         <button class="win-btn close" @click=${() => this.handleClose()} title="Close">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
