@@ -2,20 +2,26 @@
 
 All notable changes to WellLearn are documented in this file.
 
-## [Unreleased]
-
-### Security
-- Added production HTTP security headers, strict Content Security Policy (without `unsafe-inline` scripts), clickjacking protection (`frame-ancestors 'none'`, `X-Frame-Options: DENY`), and cache-control policies in `website/vercel.json`.
-- Extracted `website/login.html` inline script into `website/js/login.js`, added loading locks, email verification notices, and safe URL checks.
-- Added `rel="noopener noreferrer"` to all external/PDF `target="_blank"` links across `website/*.html`.
-- Validated `http:`/`https:` protocols in Electron `open-external` IPC (`src/index.js`) and added path-traversal + prototype-pollution guards in `src/storage.js`.
-- Added CI security & syntax checks (`.github/workflows/ci.yml`), `.github/dependabot.yml`, `SECURITY.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`.
+## [1.1.2] - 2026-12-20
 
 ### Added
-- Added `website/privacy.html`, `website/terms.html`, `website/robots.txt`, `website/sitemap.xml`, and canonical/Open Graph SEO metadata across website pages.
-- Added Firebase Auth profile avatar display in the website navbar (`website/js/main.js`, `website/css/styles.css`).
-- Added navbar `☕ Buy Me a Coffee` jump link, UPI-only QR code & ID support section (`#support`), and direct release binary downloads (`website/download.html`).
-- Added `.github/workflows/release.yml` for automated Windows `.exe` and macOS `.dmg` builds.
+- Strict **QUESTION / ANSWER / EXPLANATION** response format with plain human wording (no Key Points, no Possible Follow-Up, no typical AI words).
+- Always include both a clear text answer and complete, accurate, runnable code for code-related questions.
+- Reliable `Ctrl+Enter` screen capture via `capture-screen` IPC (`desktopCapturer`) fallback and higher-resolution JPEG capture (`1600px`).
+- Persistent **Minimize**, **Maximize**, and **Close** window control buttons in compact mode and narrow widths.
+- Centered half-width (`55%`), taller (`82%`) window layout on launch and maximize with balanced left, right, and bottom gaps.
+- Website: `Home` and `☕ Buy Me a Coffee` navbar links, Firebase Auth profile avatar in navbar, scannable UPI-only QR code (`WellLearn@ybl`), direct release binary downloads, Privacy Policy, Terms of Use, SEO/Open Graph metadata, `robots.txt`, and `sitemap.xml`.
+- Automated Windows `.exe` and macOS `.dmg` GitHub Actions release workflow (`.github/workflows/release.yml`), CI checks (`.github/workflows/ci.yml`), and Dependabot config.
+
+### Changed
+- Hidden the `Interview` heading in the live bar during interview sessions.
+- Bumped package version to `1.1.2` across desktop app and website.
+
+### Security
+- Added strict CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `COOP` headers in `website/vercel.json`.
+- Extracted `website/login.html` inline script into `website/js/login.js`, added request-in-flight locking, email verification notices, and safe HTTPS URL checks.
+- Added `rel="noopener noreferrer"` to all `target="_blank"` links across `website/*.html`.
+- Restricted Electron `open-external` IPC to `http:`/`https:` (`src/index.js`), added path-traversal and prototype-pollution guards (`src/storage.js`), and patched `ws` (`GHSA-37g9-w4hg-h9qr`).
 
 ## [1.1.0] - 2026-12-19
 
