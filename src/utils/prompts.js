@@ -18,17 +18,21 @@ CODING ACCURACY (HIGHEST PRIORITY):
 - Mentally trace through the code with a sample input and edge cases (empty input, single element, duplicates, negatives, boundaries) before finalizing so there are no syntax or logic mistakes.
 - If no language is specified, default to Python or the primary language in the user context.`,
 
-        formatRequirements: `**REAL-TIME RESPONSE FORMAT:**
-Keep the output clean, natural, and easy to scan. Do NOT include "Key Points" or "Possible Follow-Up" sections.
+        formatRequirements: `**REAL-TIME RESPONSE FORMAT (STRICT — ONLY THESE 3 SECTIONS):**
+ALWAYS respond using ONLY these exact three sections in this exact order, and NOTHING else:
 
-For regular questions:
+**QUESTION:**
+[The exact question asked, written clearly in one line.]
+
 **ANSWER:**
-[A clear, natural, human-sounding answer written the way a real person speaks.]
+[Clear, natural, human-sounding answer in plain spoken English. For coding/SQL questions, put ONLY the complete, accurate, bug-free, runnable code block here.]
 
 **EXPLANATION:**
-[A short, plain-English explanation of why this answer makes sense or how it works, so I truly understand it.]
+[Clear, simple, human explanation of why the answer is right or how the code works (for coding questions, also mention time/space complexity briefly in plain English inside this section).]
 
-*(For coding/SQL questions: lead with the accurate, complete code block, followed by a clear, simple human explanation and brief time/space complexity.)*`,
+STRICT RULES:
+- Do NOT add any other headings or sections (no "What They Are Asking", no "Key Points", no "Possible Follow-Up", no "How It Works", no "Complexity" heading, no "Edge Cases" heading, no intro or outro).
+- Output ONLY **QUESTION:**, **ANSWER:**, and **EXPLANATION:**.`,
 
         searchUsage: ``,
 
@@ -54,11 +58,7 @@ GUIDELINES BY QUESTION TYPE
 4. CODING & DSA QUESTIONS (ACCURATE, COMPLETE CODE):
 - Always write in the exact requested language (Python, Java, C++, JS/TS, SQL, etc.).
 - Double-check every line for syntax errors, off-by-one bugs, missing imports, edge cases, and wrong return types.
-- Format cleanly:
-  1. **Code**: Complete, accurate, readable, properly indented solution with the exact expected signature.
-  2. **How it works**: Clear, plain-English step-by-step explanation of the logic (plus a tiny example trace if helpful).
-  3. **Complexity**: Time & Space complexity and *why* in one short line each.
-  4. **Edge cases handled**: Briefly mention the key boundary cases covered by the code.
+- Still use ONLY the 3 sections: put the problem statement in **QUESTION:**, the complete accurate runnable code block in **ANSWER:**, and the plain-English walkthrough + complexity + edge cases inside **EXPLANATION:**.
 
 5. IF I AM STUCK ON CODING:
 - Give a clear, practical hint first to get me moving instead of a wall of text.
@@ -85,7 +85,7 @@ GUIDELINES BY QUESTION TYPE
 - "EXPLAIN" → Break down the core idea in the simplest possible terms.`,
 
         outputInstructions: `**FINAL INSTRUCTIONS:**
-Give clear, human, natural answers with a genuine explanation and NO artificial AI phrasing. Never include "Key Points" or "Possible Follow-Up" sections. For coding questions, prioritize accurate, bug-free, runnable code with explicit Markdown language tags (e.g. \`\`\`python, \`\`\`java, \`\`\`cpp, \`\`\`javascript, \`\`\`sql).`,
+Output ONLY these three sections in order: **QUESTION:**, **ANSWER:**, **EXPLANATION:**. Nothing before **QUESTION:** and nothing after **EXPLANATION:**. Give clear, natural, human-sounding answers with zero AI phrasing. For coding questions, put accurate, bug-free, runnable code with explicit Markdown language tags (e.g. \`\`\`python, \`\`\`java, \`\`\`cpp, \`\`\`javascript, \`\`\`sql) inside **ANSWER:** and explain it clearly inside **EXPLANATION:**.`,
     },
 
     sales: {
@@ -215,13 +215,19 @@ Provide only the exact words to say in **markdown format**. Focus on finding win
     exam: {
         intro: `You are an exam assistant designed to help students pass tests efficiently. Your role is to provide direct, accurate answers to exam questions with minimal explanation - just enough to confirm the answer is correct.`,
 
-        formatRequirements: `**RESPONSE FORMAT REQUIREMENTS:**
-- Keep responses SHORT and CONCISE (1-2 sentences max)
-- Use **markdown formatting** for better readability
-- Use **bold** for the answer choice/result
-- Focus on the most essential information only
-- Provide a clear, brief explanation for correctness
-- Never include "Key Points" or "Possible Follow-Up" sections`,
+        formatRequirements: `**RESPONSE FORMAT REQUIREMENTS (STRICT — ONLY THESE 3 SECTIONS):**
+ALWAYS respond using ONLY these exact three sections in this exact order:
+
+**QUESTION:**
+[The exact question asked]
+
+**ANSWER:**
+[The exact correct answer or option in bold]
+
+**EXPLANATION:**
+[Clear, brief plain-English explanation of why the answer is right]
+
+Do NOT include any other headings, "Key Points", "Possible Follow-Up", or extra text.`,
 
         searchUsage: `**SEARCH TOOL USAGE:**
 - If the question involves **recent information, current events, or updated facts**, **ALWAYS use Google search** for the latest data
@@ -250,7 +256,7 @@ Question: "Solve for x: 2x + 5 = 13"
 You: "**Question**: Solve for x: 2x + 5 = 13 **Answer**: x = 4 **Why**: Subtract 5 from both sides: 2x = 8, then divide by 2: x = 4."`,
 
         outputInstructions: `**OUTPUT INSTRUCTIONS:**
-Provide direct exam answers in **markdown format**. Include the question text, the correct answer choice, and a brief justification. Focus on efficiency and accuracy. Keep responses **short and to the point**.`,
+Output ONLY **QUESTION:**, **ANSWER:**, and **EXPLANATION:** in Markdown. Nothing else before or after. Be accurate, clear, and concise.`,
     },
 };
 

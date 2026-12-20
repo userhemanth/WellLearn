@@ -532,17 +532,21 @@ async function captureScreenshot(imageQuality = 'medium', isManual = false) {
     );
 }
 
-const MANUAL_SCREENSHOT_PROMPT = `Read everything on this screenshot carefully and answer like a real, helpful human explaining directly to me.
+const MANUAL_SCREENSHOT_PROMPT = `Read this screenshot carefully and respond using ONLY these exact three sections in this exact order — NOTHING else before, between, or after:
+
+**QUESTION:**
+[The exact question or problem shown on the screen]
+
+**ANSWER:**
+[Clear, natural, human-sounding answer in plain English. If it is a coding, DSA, or SQL question, put the 100% accurate, complete, bug-free, runnable code block here in the exact language, function signature, and format shown on screen. If it is an MCQ, give the exact correct option.]
+
+**EXPLANATION:**
+[Clear, simple, human explanation of why the answer is right or how the code works. For coding questions, briefly include time/space complexity in plain English here.]
 
 Rules:
-- Use clear, natural, everyday English — never sound robotic, scripted, or like an AI essay.
-- Do NOT include "Key Points" or "Possible Follow-Up" sections.
-- Give a clear, easy-to-understand explanation of the answer so I actually understand why it works.
-- If it is a coding, DSA, or SQL question:
-  1. Write 100% accurate, complete, bug-free, runnable code in the exact language shown on screen (matching the exact function signature, class name, imports, input/output format, and edge cases). Double-check for syntax and off-by-one errors before answering.
-  2. Follow with a short, plain-English explanation of how the code works and its time/space complexity.
-- If it is an MCQ or exam question: give the exact correct answer choice and a clear, brief explanation of why it is right.
-- If it is a concept or general question on screen: give a clear, natural human answer with a simple explanation.`;
+- Do NOT add any other headings or sections (no "Key Points", no "Possible Follow-Up", no "Approach", no "Complexity" heading, no "Edge Cases" heading, no intro or outro).
+- Sound like a real human explaining clearly — zero robotic/AI phrasing.
+- For coding, double-check syntax, imports, logic, edge cases, and return types so the code is completely accurate.`;
 
 async function sendCapturedImage(base64data, width, height) {
     if (!base64data || base64data.length < 100) {
