@@ -7,16 +7,27 @@ let mouseEventsIgnored = false;
 const DEFAULT_MAIN_WINDOW_SIZE = { width: 1100, height: 800 };
 const MIN_WINDOW_SIZE = { width: 700, height: 320 };
 
+function getHalfScreenBounds(display) {
+    const workArea = (display || screen.getPrimaryDisplay()).workArea;
+    const width = Math.min(workArea.width - 80, Math.max(MIN_WINDOW_SIZE.width, Math.round(workArea.width * 0.55)));
+    const height = Math.min(workArea.height - 80, Math.max(MIN_WINDOW_SIZE.height, Math.round(workArea.height * 0.55)));
+    const x = workArea.x + Math.round((workArea.width - width) / 2);
+    const y = workArea.y + 10;
+    return { x, y, width, height };
+}
+
 function createWindow(sendToRenderer, geminiSessionRef) {
-    let windowWidth = DEFAULT_MAIN_WINDOW_SIZE.width;
-    let windowHeight = DEFAULT_MAIN_WINDOW_SIZE.height;
+    const initialBounds = getHalfScreenBounds(screen.getPrimaryDisplay());
 
     const mainWindow = new BrowserWindow({
-        width: windowWidth,
-        height: windowHeight,
+        x: initialBounds.x,
+        y: initialBounds.y,
+        width: initialBounds.width,
+        height: initialBounds.height,
         minWidth: MIN_WINDOW_SIZE.width,
         minHeight: MIN_WINDOW_SIZE.height,
         resizable: true,
+        maximizable: false,
         frame: false,
         transparent: true,
         hasShadow: false,
@@ -353,25 +364,18 @@ function setupWindowIpcHandlers(mainWindow, sendToRenderer, geminiSessionRef) {
     ipcMain.handle('window-maximize', () => {
         if (!mainWindow || mainWindow.isDestroyed()) return { success: false };
 
-        if (isCompact) {
-            isCompact = false;
-            mainWindow.setMinimumSize(MIN_WINDOW_SIZE.width, MIN_WINDOW_SIZE.height);
-            if (preCompactBounds) {
-                mainWindow.setBounds(preCompactBounds);
-            } else {
-                mainWindow.setSize(DEFAULT_MAIN_WINDOW_SIZE.width, DEFAULT_MAIN_WINDOW_SIZE.height);
-            }
-            sendToRenderer('compact-mode-changed', false);
-            return { success: true, isCompact: false, isMaximized: mainWindow.isMaximized() };
-        }
-
         if (mainWindow.isMaximized()) {
             mainWindow.unmaximize();
-            return { success: true, isCompact: false, isMaximized: false };
-        } else {
-            mainWindow.maximize();
-            return { success: true, isCompact: false, isMaximized: true };
         }
+
+        const currentDisplay = screen.getDisplayMatching(mainWindow.getBounds());
+        const halfBounds = getHalfScreenBounds(currentDisplay);
+
+        isCompact = false;
+        mainWindow.setMinimumSize(MIN_WINDOW_SIZE.width, MIN_WINDOW_SIZE.height);
+        mainWindow.setBounds(halfBounds);
+        sendToRenderer('compact-mode-changed', false);
+        return { success: true, isCompact: false, isMaximized: false };
     });
 
     ipcMain.on('update-keybinds', (event, newKeybinds) => {

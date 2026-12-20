@@ -1024,7 +1024,7 @@ export class WellLearnApp extends LitElement {
                         <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Minimize to taskbar' : 'Minimize'}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
-                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore window' : 'Maximize'}">
+                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore half screen' : 'Center half screen'}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
                         </button>
                         <button class="win-btn close" @click=${() => this.handleClose()} title="End session">
@@ -1055,7 +1055,7 @@ export class WellLearnApp extends LitElement {
                         <button class="win-btn minimize" @click=${() => this._handleMinimize()} title="${this._isCompact ? 'Minimize to taskbar' : 'Minimize'}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
-                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore window' : 'Maximize'}">
+                        <button class="win-btn maximize" @click=${() => this._handleMaximize()} title="${this._isCompact ? 'Restore half screen' : 'Center half screen'}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
                         </button>
                         <button class="win-btn close" @click=${() => this.handleClose()} title="Close">
