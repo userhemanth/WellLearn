@@ -545,7 +545,7 @@ const MANUAL_SCREENSHOT_PROMPT = `Read this screenshot carefully and respond usi
 
 Rules:
 - Do NOT add any other headings or sections (no "Key Points", no "Possible Follow-Up", no "Approach", no "Complexity" heading, no "Edge Cases" heading, no intro or outro).
-- Sound like a real human explaining clearly — zero robotic/AI phrasing.
+- Write in simple, clear, everyday human words with short sentences — no typical AI words (avoid "fundamentally", "essentially", "utilize", "leverage", "facilitate", "robust", "seamless", "comprehensive", "delve", "crucial", "ensure", "moreover", "furthermore", "in summary") and no forced analogies like "Think of X like...".
 - For coding, double-check syntax, imports, logic, edge cases, and return types so the code is completely accurate.`;
 
 async function sendCapturedImage(base64data, width, height) {
