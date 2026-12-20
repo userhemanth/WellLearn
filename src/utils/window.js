@@ -10,7 +10,7 @@ const MIN_WINDOW_SIZE = { width: 700, height: 320 };
 function getHalfScreenBounds(display) {
     const workArea = (display || screen.getPrimaryDisplay()).workArea;
     const width = Math.min(workArea.width - 80, Math.max(MIN_WINDOW_SIZE.width, Math.round(workArea.width * 0.55)));
-    const height = Math.min(workArea.height - 80, Math.max(MIN_WINDOW_SIZE.height, Math.round(workArea.height * 0.55)));
+    const height = Math.min(workArea.height - 50, Math.max(MIN_WINDOW_SIZE.height, Math.round(workArea.height * 0.82)));
     const x = workArea.x + Math.round((workArea.width - width) / 2);
     const y = workArea.y + 10;
     return { x, y, width, height };
