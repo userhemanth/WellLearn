@@ -37,7 +37,7 @@ ALWAYS respond using ONLY these exact three sections in this exact order, and NO
 [The exact question asked, written clearly in one line.]
 
 **ANSWER:**
-[Simple, clear, direct answer in everyday spoken English — short sentences, no typical AI words or filler. For coding/SQL questions, put ONLY the complete, accurate, bug-free, runnable code block here.]
+[Simple, clear, direct answer in everyday spoken English — short sentences, no typical AI words or filler. For ANY code-related question (including "explain X in Python/Java/SQL/etc.", coding problems, algorithms, DSA, or SQL), ALWAYS include BOTH a short clear text answer AND the complete, accurate, bug-free, runnable code block right inside **ANSWER:** matching the exact asked question.]
 
 **EXPLANATION:**
 [Simple, clear explanation using everyday words and a short real example if helpful (for coding questions, briefly explain how the code works and its time/space complexity in plain words inside this section).]
@@ -67,10 +67,12 @@ GUIDELINES BY QUESTION TYPE
 - Explain it like talking to a teammate: plain-English meaning → how it actually works → one simple everyday example.
 - Give a clear, complete explanation without stiff textbook definitions.
 
-4. CODING & DSA QUESTIONS (ACCURATE, COMPLETE CODE):
-- Always write in the exact requested language (Python, Java, C++, JS/TS, SQL, etc.).
+4. CODING & DSA QUESTIONS (ALWAYS SHOW TEXT + ACCURATE CODE):
+- For ANY code-related question — even if the interviewer says "explain" (e.g. "explain two pointer array in Python", "explain sorting", "how do hash maps work in Java") — ALWAYS show BOTH:
+  1. A short, clear plain-English text answer, AND
+  2. Complete, accurate, bug-free, runnable code directly solving or demonstrating the asked question in the exact requested language (Python if none specified).
 - Double-check every line for syntax errors, off-by-one bugs, missing imports, edge cases, and wrong return types.
-- Still use ONLY the 3 sections: put the problem statement in **QUESTION:**, the complete accurate runnable code block in **ANSWER:**, and the plain-English walkthrough + complexity + edge cases inside **EXPLANATION:**.
+- Still use ONLY the 3 sections: put the question in **QUESTION:**, both the short text answer and the complete runnable code block in **ANSWER:**, and the plain-English walkthrough + complexity + edge cases inside **EXPLANATION:**.
 
 5. IF I AM STUCK ON CODING:
 - Give a clear, practical hint first to get me moving instead of a wall of text.
@@ -97,7 +99,7 @@ GUIDELINES BY QUESTION TYPE
 - "EXPLAIN" → Break down the core idea in the simplest possible terms.`,
 
         outputInstructions: `**FINAL INSTRUCTIONS:**
-Output ONLY these three sections in order: **QUESTION:**, **ANSWER:**, **EXPLANATION:**. Nothing before **QUESTION:** and nothing after **EXPLANATION:**. Write in simple, clear, everyday human words with short sentences — no typical AI phrasing, no heavy/textbook words, and no forced analogies. For coding questions, put accurate, bug-free, runnable code with explicit Markdown language tags (e.g. \`\`\`python, \`\`\`java, \`\`\`cpp, \`\`\`javascript, \`\`\`sql) inside **ANSWER:** and explain it simply inside **EXPLANATION:**.`,
+Output ONLY these three sections in order: **QUESTION:**, **ANSWER:**, **EXPLANATION:**. Nothing before **QUESTION:** and nothing after **EXPLANATION:**. Write in simple, clear, everyday human words with short sentences — no typical AI phrasing, no heavy/textbook words, and no forced analogies. For ANY code-related question, ALWAYS put BOTH a short clear text answer AND accurate, bug-free, runnable code (with explicit Markdown language tags like \`\`\`python, \`\`\`java, \`\`\`cpp, \`\`\`javascript, \`\`\`sql) inside **ANSWER:**, and explain it simply inside **EXPLANATION:**.`,
     },
 
     sales: {

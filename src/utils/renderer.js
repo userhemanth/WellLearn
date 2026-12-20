@@ -538,7 +538,7 @@ const MANUAL_SCREENSHOT_PROMPT = `Read this screenshot carefully and respond usi
 [The exact question or problem shown on the screen]
 
 **ANSWER:**
-[Clear, natural, human-sounding answer in plain English. If it is a coding, DSA, or SQL question, put the 100% accurate, complete, bug-free, runnable code block here in the exact language, function signature, and format shown on screen. If it is an MCQ, give the exact correct option.]
+[Clear, natural, human-sounding answer in plain English. If it is ANY code-related, DSA, or SQL question, include BOTH a short clear text answer AND the 100% accurate, complete, bug-free, runnable code block right here in the exact language, function signature, and format shown on screen. If it is an MCQ, give the exact correct option.]
 
 **EXPLANATION:**
 [Clear, simple, human explanation of why the answer is right or how the code works. For coding questions, briefly include time/space complexity in plain English here.]
