@@ -2,7 +2,7 @@ if (require('electron-squirrel-startup')) {
     process.exit(0);
 }
 
-const { app, BrowserWindow, shell, ipcMain } = require('electron');
+const { app, BrowserWindow, shell, ipcMain, desktopCapturer, screen } = require('electron');
 const { createWindow, updateGlobalShortcuts } = require('./utils/window');
 const { setupGeminiIpcHandlers, stopMacOSAudioCapture, sendToRenderer } = require('./utils/gemini');
 const storage = require('./storage');
@@ -251,6 +251,43 @@ function setupGeneralIpcHandlers() {
             return { success: true };
         } catch (error) {
             console.error('Error quitting application:', error);
+            return { success: false, error: error.message };
+        }
+    });
+
+    ipcMain.handle('capture-screen', async (event, quality = 'high') => {
+        try {
+            const safeQuality = quality === 'low' ? 55 : quality === 'medium' ? 78 : 90;
+            const targetDisplay = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+            const scale = targetDisplay?.scaleFactor || 1;
+            const physW = Math.min(Math.round((targetDisplay?.size?.width || 1920) * scale), 1920);
+            const physH = Math.min(Math.round((targetDisplay?.size?.height || 1080) * scale), 1080);
+
+            const sources = await desktopCapturer.getSources({
+                types: ['screen'],
+                thumbnailSize: { width: physW, height: physH },
+            });
+
+            if (!sources || sources.length === 0) {
+                return { success: false, error: 'No screen source available to capture' };
+            }
+
+            const matched = sources.find(s => String(s.display_id) === String(targetDisplay?.id)) || sources[0];
+            const thumbnail = matched.thumbnail;
+            if (!thumbnail || thumbnail.isEmpty()) {
+                return { success: false, error: 'Captured screen image was empty' };
+            }
+
+            const size = thumbnail.getSize();
+            const jpegBuffer = thumbnail.toJPEG(safeQuality);
+            return {
+                success: true,
+                data: jpegBuffer.toString('base64'),
+                width: size.width,
+                height: size.height,
+            };
+        } catch (error) {
+            console.error('Error capturing screen:', error);
             return { success: false, error: error.message };
         }
     });

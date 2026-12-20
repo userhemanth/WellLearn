@@ -532,112 +532,132 @@ async function captureScreenshot(imageQuality = 'medium', isManual = false) {
     );
 }
 
-const MANUAL_SCREENSHOT_PROMPT = `Help me on this page, give me the answer no bs, complete answer.
-So if its a code question, give me the approach in few bullet points, then the entire code. Also if theres anything else i need to know, tell me.
-If its a question about the website, give me the answer no bs, complete answer.
-If its a mcq question, give me the answer no bs, complete answer.`;
+const MANUAL_SCREENSHOT_PROMPT = `Read everything on this screenshot carefully and answer like a real, helpful human explaining directly to me.
+
+Rules:
+- Use clear, natural, everyday English — never sound robotic, scripted, or like an AI essay.
+- Do NOT include "Key Points" or "Possible Follow-Up" sections.
+- Give a clear, easy-to-understand explanation of the answer so I actually understand why it works.
+- If it is a coding, DSA, or SQL question:
+  1. Write 100% accurate, complete, bug-free, runnable code in the exact language shown on screen (matching the exact function signature, class name, imports, input/output format, and edge cases). Double-check for syntax and off-by-one errors before answering.
+  2. Follow with a short, plain-English explanation of how the code works and its time/space complexity.
+- If it is an MCQ or exam question: give the exact correct answer choice and a clear, brief explanation of why it is right.
+- If it is a concept or general question on screen: give a clear, natural human answer with a simple explanation.`;
+
+async function sendCapturedImage(base64data, width, height) {
+    if (!base64data || base64data.length < 100) {
+        console.error('Invalid base64 data generated');
+        if (typeof wellLearn !== 'undefined' && wellLearn.addNewResponse) {
+            wellLearn.addNewResponse('Error: Captured screenshot was invalid or empty.');
+        }
+        return;
+    }
+
+    console.log(`Sending image: ${width}x${height}, ~${Math.round(base64data.length / 1024)}KB`);
+
+    const result = await ipcRenderer.invoke('send-image-content', {
+        data: base64data,
+        prompt: MANUAL_SCREENSHOT_PROMPT,
+    });
+
+    if (result.success) {
+        console.log(`Image response completed from ${result.model}`);
+    } else {
+        console.error('Failed to get image response:', result.error);
+        wellLearn.addNewResponse(`Error: ${result.error}`);
+    }
+}
 
 async function captureManualScreenshot(imageQuality = null) {
     console.log('Manual screenshot triggered');
-    const quality = imageQuality || currentImageQuality;
+    const quality = imageQuality || currentImageQuality || 'high';
 
-    if (!mediaStream) {
-        console.error('No media stream available');
-        return;
-    }
+    const hasLiveVideoTrack =
+        mediaStream &&
+        typeof mediaStream.getVideoTracks === 'function' &&
+        mediaStream.getVideoTracks().some(track => track.readyState === 'live');
 
-    // Lazy init of video element
-    if (!hiddenVideo) {
-        hiddenVideo = document.createElement('video');
-        hiddenVideo.srcObject = mediaStream;
-        hiddenVideo.muted = true;
-        hiddenVideo.playsInline = true;
-        await hiddenVideo.play();
+    if (hasLiveVideoTrack) {
+        try {
+            if (!hiddenVideo || hiddenVideo.srcObject !== mediaStream) {
+                hiddenVideo = document.createElement('video');
+                hiddenVideo.srcObject = mediaStream;
+                hiddenVideo.muted = true;
+                hiddenVideo.playsInline = true;
+                await hiddenVideo.play();
 
-        await new Promise(resolve => {
-            if (hiddenVideo.readyState >= 2) return resolve();
-            hiddenVideo.onloadedmetadata = () => resolve();
-        });
-
-        // Lazy init of canvas based on video dimensions
-        offscreenCanvas = document.createElement('canvas');
-        offscreenCanvas.width = hiddenVideo.videoWidth;
-        offscreenCanvas.height = hiddenVideo.videoHeight;
-        offscreenContext = offscreenCanvas.getContext('2d');
-    }
-
-    // Check if video is ready
-    if (hiddenVideo.readyState < 2) {
-        console.warn('Video not ready yet, skipping screenshot');
-        return;
-    }
-
-    // Downscale to max 1280px wide for faster transfer — vision models don't need 4K
-    const MAX_WIDTH = 1280;
-    const srcW = hiddenVideo.videoWidth;
-    const srcH = hiddenVideo.videoHeight;
-    let destW = srcW;
-    let destH = srcH;
-    if (srcW > MAX_WIDTH) {
-        destW = MAX_WIDTH;
-        destH = Math.round(srcH * (MAX_WIDTH / srcW));
-    }
-    offscreenCanvas.width = destW;
-    offscreenCanvas.height = destH;
-    offscreenContext.drawImage(hiddenVideo, 0, 0, destW, destH);
-
-    let qualityValue;
-    switch (quality) {
-        case 'high':
-            qualityValue = 0.85;
-            break;
-        case 'medium':
-            qualityValue = 0.6;
-            break;
-        case 'low':
-            qualityValue = 0.4;
-            break;
-        default:
-            qualityValue = 0.6;
-    }
-
-    offscreenCanvas.toBlob(
-        async blob => {
-            if (!blob) {
-                console.error('Failed to create blob from canvas');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onloadend = async () => {
-                const base64data = reader.result.split(',')[1];
-
-                if (!base64data || base64data.length < 100) {
-                    console.error('Invalid base64 data generated');
-                    return;
-                }
-
-                console.log(`Sending image: ${destW}x${destH}, ~${Math.round(base64data.length / 1024)}KB`);
-
-                // Send image with prompt to HTTP API (response streams via IPC events)
-                const result = await ipcRenderer.invoke('send-image-content', {
-                    data: base64data,
-                    prompt: MANUAL_SCREENSHOT_PROMPT,
+                await new Promise(resolve => {
+                    if (hiddenVideo.readyState >= 2) return resolve();
+                    hiddenVideo.onloadedmetadata = () => resolve();
                 });
 
-                if (result.success) {
-                    console.log(`Image response completed from ${result.model}`);
-                    // Response already displayed via streaming events (new-response/update-response)
-                } else {
-                    console.error('Failed to get image response:', result.error);
-                    wellLearn.addNewResponse(`Error: ${result.error}`);
+                offscreenCanvas = document.createElement('canvas');
+                offscreenContext = offscreenCanvas.getContext('2d');
+            }
+
+            if (hiddenVideo.readyState >= 2 && hiddenVideo.videoWidth > 0 && hiddenVideo.videoHeight > 0) {
+                // Keep up to 1600px wide so code/text in screenshots stays sharp for accurate reading
+                const MAX_WIDTH = 1600;
+                const srcW = hiddenVideo.videoWidth;
+                const srcH = hiddenVideo.videoHeight;
+                let destW = srcW;
+                let destH = srcH;
+                if (srcW > MAX_WIDTH) {
+                    destW = MAX_WIDTH;
+                    destH = Math.round(srcH * (MAX_WIDTH / srcW));
                 }
-            };
-            reader.readAsDataURL(blob);
-        },
-        'image/jpeg',
-        qualityValue
-    );
+                offscreenCanvas.width = destW;
+                offscreenCanvas.height = destH;
+                offscreenContext.drawImage(hiddenVideo, 0, 0, destW, destH);
+
+                let qualityValue = 0.78;
+                switch (quality) {
+                    case 'high':
+                        qualityValue = 0.9;
+                        break;
+                    case 'medium':
+                        qualityValue = 0.78;
+                        break;
+                    case 'low':
+                        qualityValue = 0.55;
+                        break;
+                }
+
+                const blob = await new Promise(resolve => offscreenCanvas.toBlob(resolve, 'image/jpeg', qualityValue));
+                if (blob) {
+                    const base64data = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onloadend = () => resolve(String(reader.result || '').split(',')[1] || '');
+                        reader.onerror = reject;
+                        reader.readAsDataURL(blob);
+                    });
+                    await sendCapturedImage(base64data, destW, destH);
+                    return;
+                }
+            }
+        } catch (streamErr) {
+            console.warn('Live mediaStream capture failed, falling back to desktopCapturer:', streamErr);
+        }
+    }
+
+    // Fallback: capture screen directly via Electron desktopCapturer (works even without active screen mediaStream)
+    try {
+        const screenResult = await ipcRenderer.invoke('capture-screen', quality);
+        if (screenResult && screenResult.success && screenResult.data) {
+            await sendCapturedImage(screenResult.data, screenResult.width, screenResult.height);
+        } else {
+            const errMsg = screenResult?.error || 'Could not capture screen';
+            console.error('Screen capture fallback failed:', errMsg);
+            if (typeof wellLearn !== 'undefined' && wellLearn.addNewResponse) {
+                wellLearn.addNewResponse(`Error: ${errMsg}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error invoking capture-screen:', error);
+        if (typeof wellLearn !== 'undefined' && wellLearn.addNewResponse) {
+            wellLearn.addNewResponse(`Error: ${error.message}`);
+        }
+    }
 }
 
 // Expose functions to global scope for external access

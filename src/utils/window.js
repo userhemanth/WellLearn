@@ -199,9 +199,15 @@ function updateGlobalShortcuts(keybinds, mainWindow, sendToRenderer, geminiSessi
                     const shortcutKey = isMac ? 'cmd+enter' : 'ctrl+enter';
 
                     // Use the new handleShortcut function
-                    mainWindow.webContents.executeJavaScript(`
-                        wellLearn.handleShortcut('${shortcutKey}');
-                    `);
+                    mainWindow.webContents
+                        .executeJavaScript(
+                            `
+                        if (typeof wellLearn !== 'undefined' && typeof wellLearn.handleShortcut === 'function') {
+                            wellLearn.handleShortcut('${shortcutKey}');
+                        }
+                    `,
+                        )
+                        .catch(err => console.error('Error executing nextStep shortcut:', err));
                 } catch (error) {
                     console.error('Error handling next step shortcut:', error);
                 }
