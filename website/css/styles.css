@@ -1542,6 +1542,11 @@ article[id] {
     padding: 24px;
 }
 
+.docs-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .docs-card + .docs-card {
     margin-top: 20px;
 }
@@ -1550,6 +1555,10 @@ article[id] {
     display: grid;
     gap: 28px;
     align-items: start;
+}
+
+.docs-layout > * {
+    min-width: 0;
 }
 
 @media (min-width: 900px) {

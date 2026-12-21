@@ -123,10 +123,21 @@
                     <article class="docs-card" id="mac-setup">
                         <div class="step-num">04 · MACOS SETUP</div>
                         <h3>macOS Permissions &amp; Gatekeeper</h3>
-                        <p>
-                            On first launch on macOS 13+, grant <strong>Screen &amp; System Audio Recording</strong> and <strong>Microphone</strong> access
-                            when prompted, then quit and reopen WellLearn so Core Audio capture (<code>SystemAudioDump</code>) activates.
-                        </p>
+                        <ol style="padding-left: 20px; line-height: 1.7">
+                            <li>
+                                <strong>Bypass "Not Opened / Could not verify":</strong> Click <strong>Done</strong> → <strong>System Settings → Privacy &amp; Security</strong> → scroll to <strong>Security</strong> → click <strong>Open Anyway</strong> (or run <code>xattr -cr /Applications/WellLearn.app</code> in Terminal).
+                            </li>
+                            <li>
+                                <strong>Or install with zero popup in Terminal:</strong>
+                                <div style="display: flex; justify-content: flex-end; margin: 8px 0 6px">
+                                    <button type="button" class="copy-btn" data-copy="howto-mac-cli">Copy Command</button>
+                                </div>
+                                <div class="code-block" id="howto-mac-cli">curl -L -o /tmp/WellLearn.dmg "https://github.com/userhemanth/WellLearn/releases/download/v1.1.2/WellLearn-1.1.2-arm64.dmg" && hdiutil attach /tmp/WellLearn.dmg -nobrowse -mountpoint /tmp/wl_mnt && rm -rf /Applications/WellLearn.app && cp -R /tmp/wl_mnt/WellLearn.app /Applications/ && hdiutil detach /tmp/wl_mnt && rm -f /tmp/WellLearn.dmg && xattr -cr /Applications/WellLearn.app && open /Applications/WellLearn.app</div>
+                            </li>
+                            <li>
+                                On first launch on macOS 13+, grant <strong>Screen &amp; System Audio Recording</strong> and <strong>Microphone</strong> access when prompted, then quit and reopen WellLearn so Core Audio capture (<code>SystemAudioDump</code>) activates.
+                            </li>
+                        </ol>
                     </article>
 
                     <article class="docs-card" id="build-source">
