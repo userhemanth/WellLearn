@@ -66,8 +66,40 @@ jobs:
       - name: Ensure SystemAudioDump is executable
         run: chmod +x src/assets/SystemAudioDump
 
-      - name: Package macOS DMG
-        run: npm run make
+      - name: Package macOS app
+        run: npx electron-forge package --platform darwin --arch arm64
+
+      - name: Ad-hoc sign and verify WellLearn.app
+        run: |
+          APP_PATH=$(find out -maxdepth 3 -name "WellLearn.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "WellLearn.app not found in out/"
+            exit 1
+          fi
+          echo "Signing: $APP_PATH"
+          xattr -cr "$APP_PATH"
+          if [ -f "$APP_PATH/Contents/Resources/SystemAudioDump" ]; then
+            chmod +x "$APP_PATH/Contents/Resources/SystemAudioDump"
+            codesign --force --sign - "$APP_PATH/Contents/Resources/SystemAudioDump"
+          fi
+          codesign --force --deep --sign - --entitlements entitlements.plist "$APP_PATH"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+
+      - name: Create macOS DMG from signed app
+        run: npx electron-forge make --skip-package --platform darwin --arch arm64
+
+      - name: Verify signed app inside DMG
+        run: |
+          DMG_PATH=$(find out/make -name "*.dmg" -type f | head -n 1)
+          if [ -z "$DMG_PATH" ]; then
+            echo "DMG not found in out/make/"
+            exit 1
+          fi
+          MOUNT_DIR=$(mktemp -d)
+          hdiutil attach "$DMG_PATH" -nobrowse -readonly -mountpoint "$MOUNT_DIR"
+          codesign --verify --deep --strict --verbose=2 "$MOUNT_DIR/WellLearn.app"
+          hdiutil detach "$MOUNT_DIR"
+          rmdir "$MOUNT_DIR"
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
