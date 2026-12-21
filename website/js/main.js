@@ -28,18 +28,25 @@
         });
     }
 
-    // 1b. Mobile Bottom Quick-Nav Dock (Phone UI)
+    // 1b. Mobile Bottom Quick-Nav Dock (App-Style SVG Icons for Phones)
     const pageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const isHomePage = pageFile === '' || pageFile === 'index.html';
     const bottomNav = document.createElement('nav');
     bottomNav.className = 'mobile-bottom-nav';
     bottomNav.setAttribute('aria-label', 'Mobile quick navigation');
+    const navIcons = {
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+        demos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+        download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
+        account: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+    };
     const navItems = [
-        { href: isHomePage ? 'index.html' : 'index.html', icon: '🏠', label: 'Home', key: 'home', active: isHomePage && !window.location.hash },
-        { href: isHomePage ? '#work' : 'index.html#work', icon: '⚡', label: 'Demos', key: 'demos', active: false },
-        { href: isHomePage ? '#support' : 'index.html#support', icon: '☕', label: 'Coffee', key: 'coffee', active: window.location.hash === '#support' },
-        { href: 'download.html', icon: '↓', label: 'Get App', key: 'download', active: pageFile === 'download.html', cta: true },
-        { href: 'login.html', icon: '👤', label: 'Account', key: 'account', active: pageFile === 'login.html' },
+        { href: 'index.html', icon: navIcons.home, label: 'Home', key: 'home', active: isHomePage && !window.location.hash },
+        { href: isHomePage ? '#work' : 'index.html#work', icon: navIcons.demos, label: 'Demos', key: 'demos', active: window.location.hash === '#work' },
+        { href: isHomePage ? '#support' : 'index.html#support', icon: navIcons.coffee, label: 'Coffee', key: 'coffee', active: window.location.hash === '#support' },
+        { href: 'download.html', icon: navIcons.download, label: 'Get App', key: 'download', active: pageFile === 'download.html', cta: true },
+        { href: 'login.html', icon: navIcons.account, label: 'Account', key: 'account', active: pageFile === 'login.html' },
     ];
     navItems.forEach(item => {
         const a = document.createElement('a');
@@ -49,7 +56,7 @@
         const iconSpan = document.createElement('span');
         iconSpan.className = 'mbn-icon';
         iconSpan.setAttribute('aria-hidden', 'true');
-        iconSpan.textContent = item.icon;
+        iconSpan.innerHTML = item.icon;
         const labelSpan = document.createElement('span');
         labelSpan.textContent = item.label;
         a.appendChild(iconSpan);
@@ -58,6 +65,13 @@
     });
     document.body.appendChild(bottomNav);
     const mbnAccountLink = bottomNav.querySelector('[data-mbn-key="account"]');
+    const setBottomNavActive = key => {
+        bottomNav.querySelectorAll('.mbn-item').forEach(el => {
+            if (!el.classList.contains('mbn-cta')) {
+                el.classList.toggle('active', el.getAttribute('data-mbn-key') === key);
+            }
+        });
+    };
 
     // 2. Hero Platform Segmented Toggle (Windows / macOS)
     const platformBtns = document.querySelectorAll('[data-platform-tab]');
@@ -239,9 +253,9 @@
             const iconSlot = mbnAccountLink.querySelector('.mbn-icon');
             const labelSlot = mbnAccountLink.querySelector('span:last-child');
             if (!iconSlot || !labelSlot) return;
-            iconSlot.textContent = '';
+            iconSlot.innerHTML = '';
             if (!user) {
-                iconSlot.textContent = '👤';
+                iconSlot.innerHTML = navIcons.account;
                 labelSlot.textContent = 'Login';
                 return;
             }
@@ -399,6 +413,10 @@
             homeNavLink.classList.remove('active');
             sectionNavLinks.forEach(l => l.classList.remove('active'));
             if (activeLink) activeLink.classList.add('active');
+            const href = activeLink ? activeLink.getAttribute('href') : '';
+            if (href === '#support') setBottomNavActive('coffee');
+            else if (href === '#work') setBottomNavActive('demos');
+            else if (isHomePage) setBottomNavActive('home');
         };
 
         let manualLockUntil = 0;
