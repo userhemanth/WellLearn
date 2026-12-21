@@ -1,13 +1,63 @@
 (() => {
-    // 1. Mobile Drawer Toggle
+    // 1. Mobile Drawer Toggle (+ auto-close on link tap, outside tap, or Escape)
     const menuBtn = document.getElementById('menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
+    const setDrawerOpen = open => {
+        if (!menuBtn || !drawer) return;
+        drawer.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? '×' : '☰';
+    };
     if (menuBtn && drawer) {
-        menuBtn.addEventListener('click', () => {
-            const open = drawer.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            setDrawerOpen(!drawer.classList.contains('open'));
+        });
+        drawer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setDrawerOpen(false));
+        });
+        document.addEventListener('click', e => {
+            if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+                setDrawerOpen(false);
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                setDrawerOpen(false);
+            }
         });
     }
+
+    // 1b. Mobile Bottom Quick-Nav Dock (Phone UI)
+    const pageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const isHomePage = pageFile === '' || pageFile === 'index.html';
+    const bottomNav = document.createElement('nav');
+    bottomNav.className = 'mobile-bottom-nav';
+    bottomNav.setAttribute('aria-label', 'Mobile quick navigation');
+    const navItems = [
+        { href: isHomePage ? 'index.html' : 'index.html', icon: '🏠', label: 'Home', key: 'home', active: isHomePage && !window.location.hash },
+        { href: isHomePage ? '#work' : 'index.html#work', icon: '⚡', label: 'Demos', key: 'demos', active: false },
+        { href: isHomePage ? '#support' : 'index.html#support', icon: '☕', label: 'Coffee', key: 'coffee', active: window.location.hash === '#support' },
+        { href: 'download.html', icon: '↓', label: 'Get App', key: 'download', active: pageFile === 'download.html', cta: true },
+        { href: 'login.html', icon: '👤', label: 'Account', key: 'account', active: pageFile === 'login.html' },
+    ];
+    navItems.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'mbn-item' + (item.active ? ' active' : '') + (item.cta ? ' mbn-cta' : '');
+        a.setAttribute('data-mbn-key', item.key);
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'mbn-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = item.icon;
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = item.label;
+        a.appendChild(iconSpan);
+        a.appendChild(labelSpan);
+        bottomNav.appendChild(a);
+    });
+    document.body.appendChild(bottomNav);
+    const mbnAccountLink = bottomNav.querySelector('[data-mbn-key="account"]');
 
     // 2. Hero Platform Segmented Toggle (Windows / macOS)
     const platformBtns = document.querySelectorAll('[data-platform-tab]');
@@ -184,7 +234,40 @@
             return makeInitialBadge(label);
         };
 
+        const syncBottomNavAccount = user => {
+            if (!mbnAccountLink) return;
+            const iconSlot = mbnAccountLink.querySelector('.mbn-icon');
+            const labelSlot = mbnAccountLink.querySelector('span:last-child');
+            if (!iconSlot || !labelSlot) return;
+            iconSlot.textContent = '';
+            if (!user) {
+                iconSlot.textContent = '👤';
+                labelSlot.textContent = 'Login';
+                return;
+            }
+            const label = user.displayName || user.email || 'Account';
+            labelSlot.textContent = 'Account';
+            const makeMbnInitial = () => {
+                const badge = document.createElement('span');
+                badge.className = 'mbn-initial';
+                badge.textContent = (label || 'U').trim().charAt(0).toUpperCase() || 'U';
+                return badge;
+            };
+            if (isSafeHttpsUrl(user.photoURL)) {
+                const img = document.createElement('img');
+                img.className = 'mbn-avatar';
+                img.src = user.photoURL;
+                img.alt = label;
+                img.referrerPolicy = 'no-referrer';
+                img.addEventListener('error', () => img.replaceWith(makeMbnInitial()));
+                iconSlot.appendChild(img);
+            } else {
+                iconSlot.appendChild(makeMbnInitial());
+            }
+        };
+
         const renderAuthLinks = user => {
+            syncBottomNavAccount(user);
             authLinks.forEach(link => {
                 const inDrawer = Boolean(link.closest('.mobile-drawer'));
                 if (!user) {
