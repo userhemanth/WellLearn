@@ -65,6 +65,8 @@ html {
     background: var(--bg-dot);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -74,6 +76,8 @@ body {
     line-height: 1.55;
     color: var(--ink);
     background: var(--bg-dot);
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -1752,6 +1756,54 @@ footer.footer {
     max-width: 100%;
 }
 
+/* Prevent CSS grid/flex children (especially <pre>/<code>) from overflowing mobile width */
+.hero-bottom-grid > *,
+.section-head-split > *,
+.services-grid > *,
+.case-stack > *,
+.case-card > *,
+.coach-grid > *,
+.ticket-grid > *,
+.testi-grid > *,
+.faq-grid > *,
+.card-3col > *,
+.docs-layout > *,
+.case-visual,
+.hero-live-card,
+.hero-live-screen,
+.quote-card,
+.faq-cta-card,
+.sticky-arch,
+.ticket-card,
+.support-upi-card,
+.footer-box,
+.code-block,
+.sha-bar {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.case-visual pre {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.live-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.live-card-hotkey {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 /* ==========================================================================
    Sticky Desktop Helpers (Disabled on Mobile)
    ========================================================================== */
@@ -2003,8 +2055,28 @@ footer.footer {
 }
 
 @media (max-width: 639px) {
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    section,
+    .clients-strip,
+    .footer-outer {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
     .wrap {
-        padding: 0 14px;
+        padding: 0 16px;
+        max-width: 100%;
+    }
+
+    .btn {
+        white-space: normal;
+        text-align: center;
     }
 
     .hollr-hero {
@@ -2136,18 +2208,62 @@ footer.footer {
     }
 
     .case-card {
-        gap: 18px;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .case-pink {
+        box-shadow: 5px 5px 0 var(--pink);
+    }
+
+    .case-sky {
+        box-shadow: 5px 5px 0 var(--sky);
+    }
+
+    .case-lime {
+        box-shadow: 5px 5px 0 var(--lime);
     }
 
     .case-visual {
-        padding: 14px;
-        min-height: 170px;
+        padding: 12px;
+        min-height: 150px;
+    }
+
+    .case-visual > div:first-child {
+        flex-wrap: wrap;
+        gap: 6px;
     }
 
     .case-visual pre {
-        font-size: 11px;
+        font-size: 10.5px;
+        line-height: 1.45;
         padding: 10px;
+        white-space: pre;
+        overflow-x: auto;
+        max-width: 100%;
         -webkit-overflow-scrolling: touch;
+    }
+
+    .sticky-arch {
+        box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .support-upi-card {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .footer-box {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .ticket-card {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .ticket-sticker {
+        right: 10px;
+        top: -12px;
+        font-size: 10px;
     }
 
     .metric-row {
@@ -2225,9 +2341,15 @@ footer.footer {
     }
 
     .code-block {
-        font-size: 12px;
+        font-size: 11.5px;
         padding: 12px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
         -webkit-overflow-scrolling: touch;
+    }
+
+    code {
+        overflow-wrap: anywhere;
     }
 
     .dashed-banner {
